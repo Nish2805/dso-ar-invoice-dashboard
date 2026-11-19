@@ -60,7 +60,7 @@ export function MonthlyInvoiceVolume({ filters }: { filters?: DashboardFilters }
       initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.28 }}
-      className="relative isolate h-full overflow-hidden rounded-2xl border border-border bg-gradient-to-br from-card to-blue-600/14 shadow-container-2"
+      className="relative isolate h-full overflow-hidden rounded-2xl border border-blue-300/70 bg-gradient-to-br from-card to-blue-600/14 shadow-container-2"
       aria-label="Monthly Invoice Volume"
     >
       <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-indigo-500 via-violet-500 to-cyan-400" />

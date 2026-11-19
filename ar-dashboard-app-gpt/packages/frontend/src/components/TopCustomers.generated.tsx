@@ -57,7 +57,7 @@ export function TopCustomers({ filters, onFilterChange }: {
     })}</div>;
   }
 
-  return <motion.section initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.25 }} className="relative overflow-hidden rounded-2xl border border-border bg-gradient-to-br from-card to-blue-600/14 shadow-container-2">
+  return <motion.section initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.25 }} className="relative overflow-hidden rounded-2xl border border-blue-300/70 bg-gradient-to-br from-card to-blue-600/14 shadow-container-2">
     <div className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-sky-600 via-cyan-400 to-transparent" />
     <header className="flex items-start justify-between gap-3 border-b border-border/60 px-5 pb-4 pt-5">
       <div className="flex items-start gap-3"><span className="rounded-xl bg-sky-500/10 p-2 text-sky-600"><Users className="h-5 w-5" /></span><div><h2 className="text-visual-title font-visual-title font-bold">Top 10 Customers by Invoice Amount</h2><p className="mt-1 flex items-center gap-1.5 text-xs text-muted-foreground"><ArrowDownWideNarrow className="h-3 w-3" />Highest invoice value · AED</p></div></div>

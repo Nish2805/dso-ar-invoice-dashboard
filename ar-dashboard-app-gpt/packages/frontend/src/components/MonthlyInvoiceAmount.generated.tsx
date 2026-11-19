@@ -42,7 +42,7 @@ export function MonthlyInvoiceAmount({ filters, onFilterChange }: {
     }} /></div>;
   }
 
-  return <motion.section initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25 }} className="relative min-w-0 overflow-hidden rounded-2xl border border-border bg-gradient-to-br from-card to-blue-600/14 shadow-container-2" aria-label="Monthly Invoice Amount">
+  return <motion.section initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25 }} className="relative min-w-0 overflow-hidden rounded-2xl border border-blue-300/70 bg-gradient-to-br from-card to-blue-600/14 shadow-container-2" aria-label="Monthly Invoice Amount">
     <div className="absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-cyan-500 via-teal-400 to-transparent" />
     <header className="flex items-start justify-between gap-3 px-5 pt-5 pb-4">
       <div className="flex items-center gap-3">

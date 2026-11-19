@@ -50,7 +50,7 @@ export function InvoiceSourceBreakdown({ filters, onFilterChange }: {
     </motion.button>)}</div>;
   }
 
-  return <motion.section initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25 }} className="relative overflow-hidden rounded-2xl border border-border bg-gradient-to-br from-card to-blue-600/14 shadow-container-2">
+  return <motion.section initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25 }} className="relative overflow-hidden rounded-2xl border border-blue-300/70 bg-gradient-to-br from-card to-blue-600/14 shadow-container-2">
     <div className="absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-indigo-500 via-cyan-400 to-transparent" />
     <header className="flex items-start justify-between gap-3 px-5 pb-4 pt-5">
       <div className="flex items-center gap-3"><span className="rounded-xl bg-indigo-500/10 p-2 text-indigo-500"><Layers3 className="h-5 w-5" /></span><div><h2 className="text-visual-title font-visual-title font-bold">Invoice Amount by Source</h2><p className="mt-1 text-xs text-muted-foreground">Top 10 sources · Ranked by invoice amount</p></div></div>

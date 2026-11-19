@@ -63,7 +63,7 @@ export function InvoiceValueExceptions({ filters }: { filters?: DashboardFilters
     }
   }
 
-  return <motion.section initial={{ opacity: 0, y: 5 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.22 }} className="relative overflow-hidden rounded-2xl border border-border bg-gradient-to-br from-card to-blue-600/14 shadow-container-2" aria-label="Unusually High Invoice Values">
+  return <motion.section initial={{ opacity: 0, y: 5 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.22 }} className="relative overflow-hidden rounded-2xl border border-blue-300/70 bg-gradient-to-br from-card to-blue-600/14 shadow-container-2" aria-label="Unusually High Invoice Values">
     <div className="absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-amber-500 via-amber-400/50 to-transparent" />
     <header className="flex items-center gap-3 border-b border-border px-5 py-4">
       <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-amber-500/10 text-warning ring-1 ring-amber-500/20"><AlertTriangle className="h-4 w-4" /></div>
