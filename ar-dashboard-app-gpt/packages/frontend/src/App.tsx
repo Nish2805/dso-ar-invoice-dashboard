@@ -24,7 +24,7 @@ function App() {
     }, [isDownloading]);
 
     return (
-        <div ref={reportRef} className="min-h-full">
+        <div ref={reportRef} className="min-h-full bg-gradient-to-br from-slate-100 via-blue-50 to-slate-100">
             <header className="relative overflow-hidden bg-gradient-to-r from-slate-900 via-blue-950 to-blue-900">
                 <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_15%_20%,rgba(56,189,248,0.25),transparent_55%)]" />
                 <div className="relative mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-4 px-6 py-5">

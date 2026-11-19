@@ -60,7 +60,7 @@ export function InvoiceKpis({ filters }: { filters?: DashboardFilters }) {
               </div>
               <div className="mt-3 flex items-baseline gap-1.5" title={blank ? "No data for this filter" : metric.monetary ? exactMoney.format(value!) : count.format(value!)}>
                 {metric.monetary && !blank && <span className="text-xs font-semibold text-muted-foreground">AED</span>}
-                <span className="text-2xl font-semibold tracking-tight tabular-nums">{blank ? "—" : metric.monetary ? money.format(value!) : count.format(value!)}</span>
+                <span className="text-2xl font-bold tracking-tight tabular-nums">{blank ? "—" : metric.monetary ? money.format(value!) : count.format(value!)}</span>
               </div>
               <p className="mt-1 text-[11px] leading-4 text-muted-foreground">{blank ? "No data for this filter" : metric.caption}</p>
             </motion.div>
@@ -71,10 +71,10 @@ export function InvoiceKpis({ filters }: { filters?: DashboardFilters }) {
   }
 
   return (
-    <section className="rounded-2xl border border-border bg-gradient-to-br from-card to-blue-500/5 p-4 shadow-container-2" aria-label="AR Invoice Overview">
+    <section className="rounded-2xl border border-border bg-gradient-to-br from-card to-blue-600/14 p-4 shadow-container-2" aria-label="AR Invoice Overview">
       <header className="mb-3 flex items-center gap-2.5">
         <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand/10"><ReceiptText className="h-4 w-4 text-muted-foreground" aria-hidden="true" /></span>
-        <div><h2 className="text-visual-title font-visual-title">AR Invoice Overview</h2><p className="text-xs text-muted-foreground">Invoice volume and value · current selection</p></div>
+        <div><h2 className="text-visual-title font-visual-title font-bold">AR Invoice Overview</h2><p className="text-xs text-muted-foreground">Invoice volume and value · current selection</p></div>
       </header>
       {content}
     </section>

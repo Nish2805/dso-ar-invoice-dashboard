@@ -71,7 +71,7 @@ export function InvoiceDetail({ filters }: { filters?: DashboardFilters }) {
       initial={{ opacity: 0, y: 6 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.25 }}
-      className="relative min-w-0 overflow-hidden rounded-2xl border border-border bg-gradient-to-br from-card to-blue-500/5 shadow-container-2"
+      className="relative min-w-0 overflow-hidden rounded-2xl border border-border bg-gradient-to-br from-card to-blue-600/14 shadow-container-2"
       aria-label="Recent Invoice Line Details"
     >
       <div className="absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-indigo-500 via-sky-400 to-transparent" />
@@ -79,7 +79,7 @@ export function InvoiceDetail({ filters }: { filters?: DashboardFilters }) {
         <div className="flex items-center gap-3">
           <div className="rounded-xl bg-indigo-500/10 p-2.5 text-indigo-500"><FileSpreadsheet className="h-5 w-5" /></div>
           <div>
-            <h2 className="text-visual-title font-visual-title">Recent Invoice Line Details</h2>
+            <h2 className="text-visual-title font-visual-title font-bold">Recent Invoice Line Details</h2>
             <p className="mt-1 text-xs text-muted-foreground">Latest 100 lines · newest invoice dates first</p>
           </div>
         </div>

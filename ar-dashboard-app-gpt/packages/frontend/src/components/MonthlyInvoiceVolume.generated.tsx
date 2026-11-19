@@ -60,7 +60,7 @@ export function MonthlyInvoiceVolume({ filters }: { filters?: DashboardFilters }
       initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.28 }}
-      className="relative isolate h-full overflow-hidden rounded-2xl border border-border bg-gradient-to-br from-card to-blue-500/5 shadow-container-2"
+      className="relative isolate h-full overflow-hidden rounded-2xl border border-border bg-gradient-to-br from-card to-blue-600/14 shadow-container-2"
       aria-label="Monthly Invoice Volume"
     >
       <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-indigo-500 via-violet-500 to-cyan-400" />
@@ -71,7 +71,7 @@ export function MonthlyInvoiceVolume({ filters }: { filters?: DashboardFilters }
               <BarChart3 className="h-5 w-5" />
             </div>
             <div>
-              <h2 className="text-visual-title font-visual-title">Monthly Invoice Volume</h2>
+              <h2 className="text-visual-title font-visual-title font-bold">Monthly Invoice Volume</h2>
               <p className="mt-1 text-xs text-muted-foreground">Distinct transactions · not invoice lines</p>
             </div>
           </div>

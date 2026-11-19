@@ -71,7 +71,7 @@ export function TransactionClassMix({ filters, onFilterChange }: {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.25 }}
       aria-label="Transaction Mix: Invoices, Credit Memos and On-Account"
-      className="relative min-w-0 overflow-hidden rounded-2xl border border-border bg-gradient-to-br from-card to-blue-500/5 shadow-container-2"
+      className="relative min-w-0 overflow-hidden rounded-2xl border border-border bg-gradient-to-br from-card to-blue-600/14 shadow-container-2"
     >
       <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-indigo-500 via-teal-400 to-amber-400" />
       <header className="flex items-start gap-3 px-5 pb-2 pt-5">
@@ -79,7 +79,7 @@ export function TransactionClassMix({ filters, onFilterChange }: {
           <ChartPie className="h-5 w-5" />
         </div>
         <div className="min-w-0">
-          <h2 className="text-visual-title font-visual-title leading-snug">Transaction Mix</h2>
+          <h2 className="text-visual-title font-visual-title font-bold leading-snug">Transaction Mix</h2>
           <p className="mt-1 text-xs leading-relaxed text-muted-foreground">Invoices, credit memos and on-account records</p>
         </div>
       </header>

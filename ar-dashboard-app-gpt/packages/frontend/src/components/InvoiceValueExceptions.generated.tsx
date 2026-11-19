@@ -45,12 +45,12 @@ export function InvoiceValueExceptions({ filters }: { filters?: DashboardFilters
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <div className="rounded-xl border border-amber-500/15 bg-gradient-to-br from-amber-500/10 to-transparent p-3.5">
             <div className="flex items-center gap-2 text-xs text-muted-foreground"><FileWarning className="h-4 w-4 text-warning" />Flagged invoices</div>
-            <p className="mt-2 text-2xl font-semibold tabular-nums tracking-tight">{count === null ? "Unavailable" : integer.format(count)}</p>
+            <p className="mt-2 text-2xl font-bold tabular-nums tracking-tight">{count === null ? "Unavailable" : integer.format(count)}</p>
             <p className="mt-1 text-xs text-muted-foreground">{count === null ? "No data for this filter" : "Strictly above the 99th percentile"}</p>
           </div>
           <div className="rounded-xl border border-border bg-muted/20 p-3.5">
             <div className="flex items-center gap-2 text-xs text-muted-foreground"><Wallet className="h-4 w-4 text-warning" />Flagged invoice value</div>
-            <p className="mt-2 break-words text-xl font-semibold tabular-nums tracking-tight"><span className="mr-1.5 text-xs font-medium text-muted-foreground">AED</span>{value === null ? "Unavailable" : money.format(value)}</p>
+            <p className="mt-2 break-words text-xl font-bold tabular-nums tracking-tight"><span className="mr-1.5 text-xs font-medium text-muted-foreground">AED</span>{value === null ? "Unavailable" : money.format(value)}</p>
             <p className="mt-1 text-xs text-muted-foreground">{value === null ? "No data for this filter" : "Combined value of flagged invoices"}</p>
           </div>
         </div>
@@ -63,11 +63,11 @@ export function InvoiceValueExceptions({ filters }: { filters?: DashboardFilters
     }
   }
 
-  return <motion.section initial={{ opacity: 0, y: 5 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.22 }} className="relative overflow-hidden rounded-2xl border border-border bg-gradient-to-br from-card to-blue-500/5 shadow-container-2" aria-label="Unusually High Invoice Values">
+  return <motion.section initial={{ opacity: 0, y: 5 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.22 }} className="relative overflow-hidden rounded-2xl border border-border bg-gradient-to-br from-card to-blue-600/14 shadow-container-2" aria-label="Unusually High Invoice Values">
     <div className="absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-amber-500 via-amber-400/50 to-transparent" />
     <header className="flex items-center gap-3 border-b border-border px-5 py-4">
       <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-amber-500/10 text-warning ring-1 ring-amber-500/20"><AlertTriangle className="h-4 w-4" /></div>
-      <div className="min-w-0"><h2 className="text-visual-title font-visual-title">Unusually High Invoice Values</h2><p className="mt-0.5 text-xs text-muted-foreground">Invoice-level review · INV records only</p></div>
+      <div className="min-w-0"><h2 className="text-visual-title font-visual-title font-bold">Unusually High Invoice Values</h2><p className="mt-0.5 text-xs text-muted-foreground">Invoice-level review · INV records only</p></div>
     </header>
     {content}
   </motion.section>;
