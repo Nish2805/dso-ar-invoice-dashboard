@@ -6,15 +6,8 @@ import baseQuery from "./invoice-source-breakdown.dax?raw";
 const connection = "diezfinance";
 
 export const columnMetadata: ColumnMetadataMap = {
-  "Dim - AR Invoice Source[Name]": {
-    name: "sourceName",
-    displayName: "Invoice source"
-  },
-  "[InvoiceAmount]": {
-    name: "invoiceAmount",
-    displayName: "Invoice amount (AED)",
-    format: "#,0.00"
-  }
+  "Dim - AR Invoice Source[Name]": { name: "source", displayName: "Invoice source" },
+  "[InvoiceAmount]": { name: "invoiceAmount", displayName: "Invoice amount (AED)", format: "#,0.00" },
 };
 
 export function invoiceSourceBreakdown(filters: DashboardFilters | undefined, filterDefs: readonly FilterDef[]) {

@@ -1,1 +1,8 @@
+OK: [invoice-kpis] passed schema validation and compiled cleanly on the first attempt
 FIXED: [monthly-invoice-amount] passed after 2 attempts (GPT corrected its own earlier output)
+FIXED: [monthly-invoice-volume] passed after 2 attempts (GPT corrected its own earlier output)
+OK: [top-customers] passed schema validation and compiled cleanly on the first attempt
+OK: [invoice-source-breakdown] passed schema validation and compiled cleanly on the first attempt
+FIXED: [transaction-class-mix] passed after 2 attempts (GPT corrected its own earlier output)
+OK: [invoice-value-exceptions] passed schema validation and compiled cleanly on the first attempt
+OK: [invoice-detail] passed schema validation and compiled cleanly on the first attempt

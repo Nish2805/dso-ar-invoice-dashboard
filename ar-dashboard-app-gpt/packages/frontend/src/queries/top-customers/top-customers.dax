@@ -1,15 +1,17 @@
 EVALUATE
-TOPN(
-    10,
-    SUMMARIZECOLUMNS(
-        'Dim - Customer'[PartyName],
-        CALCULATETABLE(
-            'Fact - AR Invoice'
-            /*FILTERS*/
+    TOPN(
+        10,
+        SUMMARIZECOLUMNS(
+            'Dim - Customer'[PartyName],
+            CALCULATETABLE(
+                'Fact - AR Invoice'
+                /*FILTERS*/
+            ),
+            "InvoiceAmount", 'Fact - AR Invoice'[AR Invoice Amount]
         ),
-        "InvoiceAmount", 'Fact - AR Invoice'[AR Invoice Amount]
-    ),
-    [InvoiceAmount], DESC,
-    'Dim - Customer'[PartyName], ASC
-)
-ORDER BY [InvoiceAmount] DESC, 'Dim - Customer'[PartyName] ASC
+        [InvoiceAmount], DESC,
+        'Dim - Customer'[PartyName], ASC
+    )
+ORDER BY
+    [InvoiceAmount] DESC,
+    'Dim - Customer'[PartyName] ASC

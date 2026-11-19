@@ -7,8 +7,15 @@ import baseQuery from "./transaction-class-mix.dax?raw";
 const connection = "diezfinance";
 
 export const columnMetadata: ColumnMetadataMap = {
-  "Fact - AR Invoice[Transaction Class]": { name: "transactionClass", displayName: "Transaction class" },
-  "[Transactions]": { name: "transactions", displayName: "Distinct transactions", format: "#,0" },
+  "Fact - AR Invoice[Transaction Class]": {
+    name: "transactionClass",
+    displayName: "Transaction class"
+  },
+  "[Transactions]": {
+    name: "transactions",
+    displayName: "Distinct transactions",
+    format: "#,0"
+  }
 };
 
 export function transactionClassMix(filters: DashboardFilters | undefined, filterDefs: readonly FilterDef[]) {
@@ -18,40 +25,48 @@ export function transactionClassMix(filters: DashboardFilters | undefined, filte
 }
 
 export const vegaLiteSpec: VisualizationSpec = {
+  height: 280,
   mark: {
     type: "arc",
-    innerRadius: 58,
-    outerRadius: 92,
+    innerRadius: 62,
+    outerRadius: 94,
     cornerRadius: 5,
     padAngle: 0.025,
-    stroke: "transparent",
+    strokeWidth: 0
   },
   encoding: {
-    theta: { field: "transactions", type: "quantitative", stack: true },
+    theta: {
+      field: "transactions",
+      type: "quantitative",
+      stack: true
+    },
     color: {
       field: "transactionClass",
       type: "nominal",
       title: null,
       scale: {
         domain: ["INV", "CM", "ONACC"],
-        range: ["#6366f1", "#14b8a6", "#f59e0b"],
+        range: ["#2563eb", "#14b8a6", "#38bdf8"]
       },
       legend: {
         orient: "bottom",
         direction: "horizontal",
-        columns: 3,
+        columns: 2,
+        labelFontSize: 11,
+        labelLimit: 160,
         symbolType: "circle",
         symbolSize: 90,
-        labelFontSize: 11,
-        labelLimit: 150,
         offset: 18,
-        labelExpr: "datum.label === 'INV' ? 'Invoices' : datum.label === 'CM' ? 'Credit memos' : datum.label === 'ONACC' ? 'On-account' : datum.label",
-      },
+        labelExpr: "datum.label === 'INV' ? 'Invoice' : datum.label === 'CM' ? 'Credit memo' : datum.label === 'ONACC' ? 'On-account' : datum.label"
+      }
     },
     order: { field: "transactions", type: "quantitative", sort: "descending" },
     tooltip: [
-      { field: "transactionClass", type: "nominal", title: "Class (INV / CM / ONACC)" },
-      { field: "transactions", type: "quantitative", title: "Distinct transactions", format: ",.0f" },
-    ],
+      { field: "transactionClass", type: "nominal", title: "Transaction class" },
+      { field: "transactions", type: "quantitative", title: "Distinct transactions", format: ",.0f" }
+    ]
   },
+  config: {
+    view: { stroke: null }
+  }
 };

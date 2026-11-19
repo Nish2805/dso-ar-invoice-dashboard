@@ -50,7 +50,7 @@ write any code. Output ONLY a JSON object, no prose, matching this exact shape:
   "visuals": [
     {
       "id": "kebab-case-unique-id",
-      "type": "kpi-row | trend | ranked-bar | donut | table | exceptions-panel",
+      "type": "kpi-row | trend | ranked-bar | donut | table | exceptions-panel | insights-panel",
       "title": "Human-readable title shown above the visual",
       "fields": {
         "table": "Exact table name copied from the schema",
@@ -58,7 +58,8 @@ write any code. Output ONLY a JSON object, no prose, matching this exact shape:
         "columns": ["Exact column name(s) copied from the schema"]
       },
       "notes": "One sentence explaining why this visual makes sense for this data",
-      "clickFilterKey": "only for ranked-bar/donut — the key of a \"click\"-interaction filter in `filters` that clicking this visual's bars/slices should set (omit for other types)"
+      "clickFilterKey": "only for ranked-bar/donut — the key of a \"click\"-interaction filter in `filters` that clicking this visual's bars/slices should set (omit for other types)",
+      "layout": "hero | wide | normal | compact — how much of the page this visual occupies. See 'Choosing layout' below."
     }
   ]
 }
@@ -105,6 +106,28 @@ line filters the rest of the dashboard to that period. Set its `clickFilterKey` 
 
 Don't add a click filter for `kpi-row`, `table`, or `exceptions-panel` — those types don't have a
 single clickable per-category mark the way a ranked bar, a donut slice, or a trend point does.
+
+## Choosing `layout`
+
+This is a real decision, not decoration — the page is a 4-column grid, and `layout` is the only
+thing that gives it visual hierarchy instead of every visual reading as an identical box. Decide
+this the way a designer would: what is the ONE thing this dashboard is most about, and let that
+dominate.
+
+- `hero` — exactly **one** visual on the whole dashboard, the single most important one (usually
+  the main trend/revenue-over-time chart, or the headline KPI row if there's no dominant trend).
+  Full width, extra height.
+- `wide` — full width, normal height. Use for a detail `table` or anything that genuinely needs
+  the horizontal space. **`kpi-row` should NOT default to `wide`** — confirmed by the user that a
+  half-width, left-anchored KPI row (compact, sitting beside another visual, not stretched across
+  the whole page) reads better than a full-width strip of tiles with large gaps between them.
+- `normal` — half width (two per row). The default for most charts, and the default for `kpi-row`
+  too (unless it's the `hero`).
+- `compact` — quarter width (four per row). For small, lightweight visuals — a focused
+  `exceptions-panel`, an `insights-panel`, a short ranked list.
+
+If you're unsure, default to `normal` — but every plan should have exactly one `hero`, and the
+last visual in the list usually reads better as `wide` than `normal`.
 
 ## Hard rules
 
@@ -153,3 +176,9 @@ single clickable per-category mark the way a ranked bar, a donut slice, or a tre
 - `table`: a detailed row-level table, usually the most recent N records.
 - `exceptions-panel`: statistical outlier counts (e.g. percentile-based), only if the schema has
   a numeric measure suited to that (an amount/value field with enough spread to be meaningful).
+- `insights-panel`: 3-5 short, computed observations about the data (e.g. a YoY change, the
+  highest/lowest period, a concentration statistic like "top N represent X% of total"). Every
+  insight must be a real, computable fact from fields that exist in the schema — never a vague or
+  generic statement, and never something implying data you don't have (no target/budget-based
+  insights unless that measure genuinely exists). Optional — only propose this when there are
+  genuinely 3+ real, interesting facts the schema supports; don't force it.

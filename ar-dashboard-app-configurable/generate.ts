@@ -26,6 +26,16 @@ interface Config {
      * leave unset and nothing about today's behavior changes.
      */
     domainContext?: string;
+    /**
+     * Optional page header, written by hand. When `dashboardTitle` is set, `writeAppTsx` renders a
+     * real header band (logo, title, subtitle, a "Download PDF Report" button) instead of the
+     * default bare filter bar + visuals. Leave unset for no header — existing behavior unchanged.
+     */
+    dashboardTitle?: string;
+    dashboardSubtitle?: string;
+    /** Relative to frontendSrcPath's `assets/` folder, e.g. "logo.png". Optional even when
+     *  dashboardTitle is set — the header still renders without a logo if this is omitted. */
+    logoFileName?: string;
 }
 
 interface ModelSchema {
@@ -67,6 +77,15 @@ interface PlanVisual {
     /** For visual types that support click-to-cross-filter: the key (from `filters`, with
      *  interaction "click") that this visual's own click handler should set. */
     clickFilterKey?: string;
+    /**
+     * How much of the page grid this visual occupies — the plan step's decision, not a fixed
+     * layout mechanic. "hero" and "wide" both span the full row; "hero" is additionally guaranteed
+     * extra height (see `writeGeneratedVisualsBarrel`) so the one visual meant to anchor the page
+     * actually reads as more important, not just differently labeled. "normal" (half-width) is the
+     * default when omitted. Without this, every visual was forced into an identical cell — a
+     * uniform grid of equal boxes reads as a generic BI tool, not a deliberately composed page.
+     */
+    layout?: "hero" | "wide" | "normal" | "compact";
 }
 
 interface Plan {
@@ -272,13 +291,13 @@ async function fileExists(filePath: string): Promise<boolean> {
  */
 async function writeGeneratedVisualsBarrel(frontendSrcDir: string, plan: Plan): Promise<string[]> {
     const componentsDir = path.join(frontendSrcDir, "components");
-    const present: { id: string; componentName: string; clickFilterKey?: string }[] = [];
+    const present: { id: string; componentName: string; clickFilterKey?: string; layout?: PlanVisual["layout"] }[] = [];
 
     for (const visual of plan.visuals) {
         const componentName = toPascalCase(visual.id);
         const componentPath = path.join(componentsDir, `${componentName}.generated.tsx`);
         if (await fileExists(componentPath)) {
-            present.push({ id: visual.id, componentName, clickFilterKey: visual.clickFilterKey });
+            present.push({ id: visual.id, componentName, clickFilterKey: visual.clickFilterKey, layout: visual.layout });
         }
     }
 
@@ -288,17 +307,23 @@ async function writeGeneratedVisualsBarrel(frontendSrcDir: string, plan: Plan): 
     // onFilterChange is only passed to visuals the plan actually ties to a click filter — every
     // other generated component's props type omits it, so passing it there would be a TS excess
     // -property error under JSX's object-literal freshness check.
-    // In a 2-column grid, an odd visual count leaves the last one alone in its row with an empty
-    // cell beside it — wrap just that last one so it spans both columns instead of leaving a gap.
-    // Purely a function of array length, never which visual it happens to be.
-    const lastIndex = present.length - 1;
-    const isOrphaned = present.length % 2 === 1;
+    // The grid is 4 columns at the lg breakpoint; `layout` (the plan step's call, not a fixed
+    // mechanic) decides how many of those 4 a visual spans, so the page has real hierarchy instead
+    // of a uniform wall of equal boxes. "hero" additionally gets a taller min-height so the one
+    // visual meant to anchor the page is actually bigger, not just full-width like "wide".
+    const spanClass: Record<string, string> = {
+        hero: "lg:col-span-4 lg:min-h-[420px]",
+        wide: "lg:col-span-4",
+        normal: "lg:col-span-2",
+        compact: "lg:col-span-1",
+    };
     const elements = present
-        .map((p, i) => {
+        .map((p) => {
             const tag = p.clickFilterKey
                 ? `<${p.componentName} filters={filters} onFilterChange={onFilterChange} />`
                 : `<${p.componentName} filters={filters} />`;
-            return i === lastIndex && isOrphaned ? `            <div className="lg:col-span-2">${tag}</div>` : `            ${tag}`;
+            const span = spanClass[p.layout ?? "normal"];
+            return `            <div className="${span}">${tag}</div>`;
         })
         .join("\n");
 
@@ -315,7 +340,7 @@ interface GeneratedVisualsProps {
 
 export function GeneratedVisuals({ filters, onFilterChange }: GeneratedVisualsProps) {
     return (
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
 ${elements}
         </div>
     );
@@ -333,42 +358,105 @@ ${elements}
  * with nothing hand-written worth preserving, so a full rewrite each run is simpler and more
  * reliable than incremental text-patching — which already caused one real bug (a leftover unused
  * import) when it tried to surgically edit around the placeholder.
+ *
+ * The header (logo/title/subtitle/PDF button) only renders when `header.title` is set in
+ * config.json — leaving it unset keeps the previous bare-filter-bar behavior unchanged. The PDF
+ * export reuses `lib/export-pdf.ts` (copied once from a proven, already-working implementation —
+ * not regenerated per dataset), wrapping the whole page in a ref so the exported report includes
+ * the header, active filters, and every visual exactly as rendered.
  */
-async function writeAppTsx(frontendSrcDir: string, connectorAlias: string, hasFilters: boolean): Promise<void> {
+async function writeAppTsx(
+    frontendSrcDir: string,
+    connectorAlias: string,
+    hasFilters: boolean,
+    header?: { title: string; subtitle?: string; logoFileName?: string },
+): Promise<void> {
     const appTsxPath = path.join(frontendSrcDir, "App.tsx");
-    const content = hasFilters
-        ? `import { useFilterState } from "./hooks/use-filter-state";
-import { FilterBar } from "./components/FilterBar";
-import { GeneratedVisuals } from "./components/GeneratedVisuals";
-import { filterDefs } from "./lib/generated-filter-defs";
-
-function App() {
-    const { filters, setFilter, clearFilters } = useFilterState(filterDefs.map((def) => def.key));
-
-    return (
-        <div className="mx-auto max-w-[1400px] space-y-6 px-6 py-6">
-            <FilterBar
+    const filtersAndVisuals = hasFilters
+        ? `            <FilterBar
                 connectorAlias="${connectorAlias}"
                 defs={filterDefs}
                 filters={filters}
                 onChange={setFilter}
                 onClear={clearFilters}
             />
-            <GeneratedVisuals filters={filters} onFilterChange={setFilter} />
+            <GeneratedVisuals filters={filters} onFilterChange={setFilter} />`
+        : `            <GeneratedVisuals />`;
+
+    let content: string;
+    if (header) {
+        const logoImport = header.logoFileName ? `import dashboardLogo from "./assets/${header.logoFileName}";\n` : "";
+        const logoMarkup = header.logoFileName
+            ? `<div className="flex h-11 items-center rounded-xl bg-white/95 px-2.5 shadow-lg shadow-black/10">
+                            <img src={dashboardLogo} alt="" className="h-7 w-auto" />
+                        </div>`
+            : "";
+        content = `import { useCallback, useRef, useState } from "react";
+${hasFilters ? 'import { useFilterState } from "./hooks/use-filter-state";\nimport { FilterBar } from "./components/FilterBar";\nimport { filterDefs } from "./lib/generated-filter-defs";\n' : ""}import { GeneratedVisuals } from "./components/GeneratedVisuals";
+import { downloadElementAsPdf } from "./lib/export-pdf";
+${logoImport}
+function App() {
+${hasFilters ? "    const { filters, setFilter, clearFilters } = useFilterState(filterDefs.map((def) => def.key));\n" : ""}    const reportRef = useRef<HTMLDivElement>(null);
+    const [isDownloading, setIsDownloading] = useState(false);
+
+    const handleDownloadPdf = useCallback(async () => {
+        if (!reportRef.current || isDownloading) return;
+        setIsDownloading(true);
+        try {
+            await downloadElementAsPdf(reportRef.current, "${header.title.replace(/[^a-z0-9]+/gi, "-")}.pdf");
+        } catch (error) {
+            console.error("Failed to generate PDF report", error);
+        } finally {
+            setIsDownloading(false);
+        }
+    }, [isDownloading]);
+
+    return (
+        <div ref={reportRef} className="min-h-full">
+            <header className="relative overflow-hidden bg-gradient-to-r from-slate-900 via-blue-950 to-blue-900">
+                <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_15%_20%,rgba(56,189,248,0.25),transparent_55%)]" />
+                <div className="relative mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-4 px-6 py-5">
+                    <div className="flex items-center gap-4">
+                        ${logoMarkup}
+                        <div>
+                            <h1 className="text-xl font-semibold tracking-tight text-white">${header.title}</h1>
+                            ${header.subtitle ? `<p className="mt-0.5 text-sm text-blue-200/80">${header.subtitle}</p>` : ""}
+                        </div>
+                    </div>
+                    <button
+                        type="button"
+                        onClick={handleDownloadPdf}
+                        disabled={isDownloading}
+                        className="print-hide rounded-lg bg-white px-4 py-2 text-sm font-semibold text-blue-900 shadow-lg shadow-black/10 transition hover:bg-blue-50 disabled:opacity-60"
+                    >
+                        {isDownloading ? "Preparing…" : "Download PDF Report"}
+                    </button>
+                </div>
+            </header>
+            <div className="mx-auto max-w-[1400px] space-y-6 px-6 py-6">
+${filtersAndVisuals}
+            </div>
         </div>
     );
 }
 
 export default App;
-`
-        : `import { GeneratedVisuals } from "./components/GeneratedVisuals";
+`;
+    } else {
+        content = `${hasFilters ? 'import { useFilterState } from "./hooks/use-filter-state";\nimport { FilterBar } from "./components/FilterBar";\nimport { filterDefs } from "./lib/generated-filter-defs";\n' : ""}import { GeneratedVisuals } from "./components/GeneratedVisuals";
 
 function App() {
-    return <GeneratedVisuals />;
+${hasFilters ? "    const { filters, setFilter, clearFilters } = useFilterState(filterDefs.map((def) => def.key));\n" : ""}
+    return (
+        <div className="mx-auto max-w-[1400px] space-y-6 px-6 py-6">
+${filtersAndVisuals}
+        </div>
+    );
 }
 
 export default App;
 `;
+    }
     await writeFile(appTsxPath, content, "utf-8");
 }
 
@@ -450,7 +538,12 @@ async function main() {
     console.log(`  Barrel includes: ${includedIds.join(", ") || "(none generated yet)"}`);
 
     console.log("Step 6/6: writing App.tsx (filter bar + generated visuals)...");
-    await writeAppTsx(frontendSrcDir, config.connectorAlias, plan.filters.length > 0);
+    await writeAppTsx(
+        frontendSrcDir,
+        config.connectorAlias,
+        plan.filters.length > 0,
+        config.dashboardTitle ? { title: config.dashboardTitle, subtitle: config.dashboardSubtitle, logoFileName: config.logoFileName } : undefined,
+    );
     console.log("  App.tsx written.");
 
     console.log("Done. See output/generation-report.txt for anything flagged.");

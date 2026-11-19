@@ -1,19 +1,11 @@
 EVALUATE
-    ROW(
-        "InvoiceAmount", CALCULATE(
-            'Fact - AR Invoice'[AR Invoice Amount],
-            CALCULATETABLE('Fact - AR Invoice' /*FILTERS*/)
+    SUMMARIZECOLUMNS(
+        CALCULATETABLE(
+            'Fact - AR Invoice'
+            /*FILTERS*/
         ),
-        "InvoiceCount", CALCULATE(
-            'Fact - AR Invoice'[# AR Invoices],
-            CALCULATETABLE('Fact - AR Invoice' /*FILTERS*/)
-        ),
-        "AverageInvoiceValue", CALCULATE(
-            DIVIDE('Fact - AR Invoice'[AR Invoice Amount], 'Fact - AR Invoice'[# AR Invoices]),
-            CALCULATETABLE('Fact - AR Invoice' /*FILTERS*/)
-        ),
-        "RevenueAmount", CALCULATE(
-            SUM('Fact - AR Invoice'[Line Revenue Amount]),
-            CALCULATETABLE('Fact - AR Invoice' /*FILTERS*/)
-        )
+        "InvoiceAmount", 'Fact - AR Invoice'[AR Invoice Amount],
+        "InvoiceCount", 'Fact - AR Invoice'[# AR Invoices],
+        "AverageInvoiceValue", DIVIDE('Fact - AR Invoice'[AR Invoice Amount], 'Fact - AR Invoice'[# AR Invoices]),
+        "RevenueAmount", SUM('Fact - AR Invoice'[Line Revenue Amount])
     )

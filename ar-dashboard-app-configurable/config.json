@@ -2,6 +2,9 @@
   "targetProjectPath": "../ar-dashboard-app-gpt",
   "frontendSrcPath": "packages/frontend/src",
   "connectorAlias": "diezfinance",
+  "dashboardTitle": "AR Invoice Analysis",
+  "dashboardSubtitle": "Dubai Silicon Oasis · DIEZ-Finance",
+  "logoFileName": "diez-logo.png",
   "dashboardDescription": "AR Invoice Analysis dashboard — KPIs, trend charts, top customers, invoice source breakdown, exceptions, and a detailed invoice table.",
   "domainContext": "This is an Oracle Fusion Cloud ERP export (DSO_Fusion). On 'Fact - AR Invoice': 'Line Amount Due Remaining' and 'Line Amount Due Original' are always 0 in this export (confirmed live, not a guess) — never use them for anything. 'Transaction Class' distinguishes invoice/credit-memo/on-account records (values: INV/CM/ONACC). 'Transaction Status' and 'Complete Flag' reflect whether a transaction is finalized. Currency is AED for every business unit that appears in this data (confirmed from the business unit dimension) — do not assume or display any other currency symbol. 'Dim - Customer' has no usable status breakdown: its status fields are ~100% 'Active' for every customer, so do not build a customer-status chart — there is nothing to show. There is no 'rule start/end date' anywhere in this model — only a single transaction date per line; do not invent or imply a revenue-recognition date range. Required: the KPI row must include an Average Invoice Value tile, computed as AR Invoice Amount divided by # AR Invoices (both real measures on 'Fact - AR Invoice') — not just totals. Required: a monthly invoice amount trend chart must always be present."
 }

@@ -1,7 +1,6 @@
 EVALUATE
-TOPN(
-    10,
-    FILTER(
+    TOPN(
+        10,
         SUMMARIZECOLUMNS(
             'Dim - AR Invoice Source'[Name],
             CALCULATETABLE(
@@ -10,11 +9,7 @@ TOPN(
             ),
             "InvoiceAmount", 'Fact - AR Invoice'[AR Invoice Amount]
         ),
-        NOT ISBLANK('Dim - AR Invoice Source'[Name])
-            && 'Dim - AR Invoice Source'[Name] <> ""
-            && NOT ISBLANK([InvoiceAmount])
-    ),
-    [InvoiceAmount], DESC,
-    'Dim - AR Invoice Source'[Name], ASC
-)
+        [InvoiceAmount], DESC,
+        'Dim - AR Invoice Source'[Name], ASC
+    )
 ORDER BY [InvoiceAmount] DESC, 'Dim - AR Invoice Source'[Name] ASC

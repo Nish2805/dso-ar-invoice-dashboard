@@ -3,14 +3,6 @@ import type { FilterDef } from "./filter-conditions";
 
 export const filterDefs: FilterDef[] = [
     {
-        "key": "business-unit",
-        "label": "Business Unit",
-        "table": "Dim - Business Unit",
-        "column": "Business Name",
-        "interaction": "dropdown",
-        "valueType": "text"
-    },
-    {
         "key": "year",
         "label": "Year",
         "table": "Dim - Dates",
@@ -19,40 +11,48 @@ export const filterDefs: FilterDef[] = [
         "valueType": "number"
     },
     {
-        "key": "month",
-        "label": "Month",
-        "table": "Dim - Dates",
-        "column": "Month_Name",
+        "key": "business-unit",
+        "label": "Business Unit",
+        "table": "Dim - Business Unit",
+        "column": "Business Name",
         "interaction": "dropdown",
         "valueType": "text"
     },
     {
-        "key": "invoice-month-click",
-        "label": "Selected Invoice Month",
+        "key": "quarter",
+        "label": "Quarter",
+        "table": "Dim - Dates",
+        "column": "Quarter",
+        "interaction": "dropdown",
+        "valueType": "number"
+    },
+    {
+        "key": "invoice-month",
+        "label": "Invoice Month",
         "table": "Dim - Dates",
         "column": "Start_of_Month",
         "interaction": "click",
         "valueType": "date"
     },
     {
-        "key": "customer-click",
-        "label": "Selected Customer",
+        "key": "customer",
+        "label": "Customer",
         "table": "Dim - Customer",
         "column": "PartyName",
         "interaction": "click",
         "valueType": "text"
     },
     {
-        "key": "invoice-source-click",
-        "label": "Selected Invoice Source",
+        "key": "invoice-source",
+        "label": "Invoice Source",
         "table": "Dim - AR Invoice Source",
         "column": "Name",
         "interaction": "click",
         "valueType": "text"
     },
     {
-        "key": "transaction-class-click",
-        "label": "Selected Transaction Class",
+        "key": "transaction-class",
+        "label": "Transaction Class",
         "table": "Fact - AR Invoice",
         "column": "Transaction Class",
         "interaction": "click",

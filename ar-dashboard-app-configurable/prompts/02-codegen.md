@@ -177,7 +177,8 @@ explicit `: VisualizationSpec` annotation is the only one of the three that type
   has an aggregatable numeric column and a total would add real context — verified against the
   real installed package, its value is simply `'top' | 'bottom'`, a plain string, nothing else:
   `grandTotals="bottom"`. Never `grandTotals={true}` and never wrap it in an object.
-- For `kpi-row`/`ranked-bar`/`exceptions-panel`: no chart library — your own markup, but see Part B.
+- For `kpi-row`/`ranked-bar`/`exceptions-panel`/`insights-panel`: no chart library — your own
+  markup, but see Part B.
 
 ### Click-to-cross-filter (only when `visual.clickFilterKey` is set)
 
@@ -252,12 +253,44 @@ the fixed window exactly like any other filter, no special-casing needed.
 
 # Part B — design brief (this part is yours; make it count)
 
-The target in this project is `@rayfin-app/frontend`, which already has **`lucide-react`** and
-**`framer-motion`** installed — use them. Tailwind theme tokens are available (`bg-card`,
-`border-border`, `text-muted-foreground`, `shadow-container-2`/`shadow-container-4`,
-`text-visual-title`/`font-visual-title`, `text-warning`, `text-destructive`, `bg-brand`), but a
-plain `rounded-2xl border border-border bg-card p-5` box with a heading and a number in it is the
-FLOOR, not the target — treat that as what NOT to ship.
+**The target feeling is rich and deliberately composed — not flat, not stark white, not a wall of
+identical boxes.** Picture a well-designed modern analytics product, not a default BI report.
+
+**Use this exact accent system — every visual, no exceptions.** Each visual is generated in its
+own separate call with no visibility into what the others look like, so the only way the finished
+dashboard reads as one coherent product instead of a patchwork of independently-chosen colors is
+for every call to draw from the same fixed palette:
+- **Primary accent** (the dominant color — chart fills, the hero visual, primary emphasis):
+  a royal-to-sky blue gradient (`from-blue-600 to-sky-400`, or `blue-600`/`sky-500` as flat accents
+  where a gradient doesn't fit).
+- **Secondary accent** (secondary series, non-hero chart fills, supporting icon badges):
+  a teal-to-cyan gradient (`from-teal-500 to-cyan-400`) — still in the same blue family, just a
+  distinct hue within it, never violet/indigo/purple.
+- **Status colors stay reserved**, never reused for the above: plain Tailwind `amber-500` for
+  caution, `text-destructive` (a real theme token — see below) for errors or negative values.
+- Card backgrounds get a faint tint from this palette (e.g. `bg-gradient-to-br from-blue-500/5
+  to-transparent` over `bg-card`), not flat white — a dashboard that's entirely white/gray cards on
+  a white page reads as unfinished. Keep the tint subtle everywhere except the hero visual, where
+  it can be stronger.
+
+**Give the page real size variety, not a wall of identical boxes.** Every visual's input includes
+its own `layout` value (`hero | wide | normal | compact`, decided by the plan step) — match your
+treatment to it, not just the grid span: a `hero` visual earns the richest gradient, the biggest
+numerals, genuinely more visual weight than anything else on the page (a soft glow via
+`shadow-[0_0_40px_-12px_theme(colors.blue.500/0.35)]`-style ring is a strong touch here
+specifically). A `compact` visual should be noticeably quieter. If every visual looks equally
+bold, the hierarchy the plan step designed doesn't actually read once the page is assembled.
+
+Tailwind theme tokens are available (`bg-card`, `border-border`, `text-muted-foreground`,
+`shadow-container-2`/`shadow-container-4`, `text-visual-title`/`font-visual-title`,
+`text-destructive`, `bg-brand`) — use them for structure, and layer the accent system above on top
+of them, not instead of them.
+
+**`text-warning` is NOT a real token in this project — confirmed live, there is no backing
+`--color-warning` CSS variable, only `--color-destructive` actually exists.** Using it compiles
+fine but silently applies no color. For caution/amber, use a plain Tailwind utility
+(`text-amber-500`, `bg-amber-500/10`) instead — no token needed. For a real error/negative state,
+`text-destructive` is genuine and safe.
 
 This visual sits in a grid next to others it knows nothing about, so give it a clearly
 self-contained card: its own visible container edge (border/shadow), its own header with icon +
@@ -273,17 +306,25 @@ Concretely, aim for:
 - **KPI tiles** (`kpi-row`): compact and dense, not a tall card — think a few lines of text in a
   small container (icon badge, muted label, bold value, one short caption), roughly the height of
   a single row element, never stretched to match a chart's height. Give each metric an icon
-  (lucide-react) in a colored badge and a clear visual hierarchy (label small/muted, value
-  large/bold), with subtle depth (shadow, maybe a faint gradient accent) — but subtle means subtle:
-  modest padding, no oversized typography, no large empty space inside the tile. Four flat
-  identical boxes in a row is the floor — differentiate them with color/icon, not with size.
+  (lucide-react) in a gradient badge from the accent system above, with confident visual hierarchy
+  (label small/muted, value large/bold, tabular numerals) — modest padding, but don't undersell the
+  number itself. Four flat identical boxes in a row is the floor — differentiate them with the
+  primary/secondary accent split, not arbitrary per-tile colors.
+  **A small period-over-period comparison badge** (a ▲/▼ arrow + a percentage, e.g. "▲ 12.4% vs
+  last period") is a strong, common touch in modern analytics products — add one only when the
+  schema has a clean way to compute it (a real date/period column you can split into "current" vs
+  "previous" with the same filter logic already in play). Color it `text-emerald-500` for an
+  increase, `text-rose-500` for a decrease (or `text-destructive` if the decrease is specifically a
+  bad/error-like outcome) — never the primary/secondary accent. Skip it entirely rather than
+  fabricate a comparison the data can't actually support.
   The plan step is instructed to only pick Number columns with a confirmed non-zero `sampleTotal`,
   so a tile reaching render with a real blank result is unexpected — don't paper over it with a
   bare, unexplained "—". Show a small secondary line like "No data for this filter" so it reads as
   informative, not broken, and only when the field is genuinely blank — a real computed `0` must
   still render as "0" (formatted normally), never collapsed into the same blank state.
 - **Charts** (`trend`/`donut`): a richer Vega-Lite spec is almost always better than a plain line —
-  consider a gradient-filled area instead of a bare line, point markers on hover, a real legend
+  a gradient-filled area (primary accent for the main series, secondary accent for a comparison
+  series) reads far richer than a bare single-color line. Add point markers on hover, a real legend
   when there's more than one series, gridlines tuned for readability, and axis titles. Keep the
   presentation calm and legible: evenly spaced gridlines, a y-axis scale with sensible round steps
   (not a scale that makes small real fluctuations look like dramatic spikes), and axis labels that
@@ -299,6 +340,13 @@ Concretely, aim for:
   the computed plot area, which already accounts for legend space. If you do need explicit
   positioning, make `height` noticeably larger than `outerRadius * 2` (leave at least ~60-80px of
   margin beyond the circle's own diameter) so the legend has somewhere real to go.
+  **A `donut` doesn't have to mean a category breakdown.** When the underlying data is really a
+  single ratio — one value against a clear total or target (a rate/percentage that naturally reads
+  as achieved vs. remaining) — a gauge/progress-ring treatment (one filled arc sized to the
+  percentage, the remainder in a muted track color, the percentage as a large number in the center)
+  is a stronger choice than forcing it into a multi-category legend. Use the primary accent for the
+  filled portion and `bg-muted`/`border-border`-family tones for the track. Pick whichever of the
+  two (category breakdown vs. single-ratio gauge) actually matches what the data represents.
 - **Ranked lists** (`ranked-bar`): don't just render a plain progress bar — consider rank numbers,
   an icon or avatar placeholder, value formatting that's easy to scan, and a subtler bar treatment
   (gradient fill, rounded caps) than a flat single-color block.
@@ -312,8 +360,15 @@ Concretely, aim for:
   values. Give each `header` a short human label, not the raw schema column name. `cellRenderer`
   is for genuinely custom cell content (e.g. a status pill) — only add it where it earns its
   complexity; a well-sized plain column is better than a half-finished custom renderer.
-- **Exceptions panel**: icon + label + value is the right shape, but make the icon and the warning
-  color do real visual work (e.g. a colored icon badge, not just a bare emoji-style glyph).
+- **Exceptions panel**: icon + label + value is the right shape, but make the icon and an amber
+  (`text-amber-500` — plain Tailwind, not the nonexistent `text-warning` token) color do real
+  visual work (e.g. a colored icon badge, not just a bare emoji-style glyph).
+- **Insights panel** (`insights-panel`): a short list of real, computed observations — each one a
+  plain sentence stating a genuine fact from the query result (e.g. "Invoice value decreased 16.5%
+  year over year," "Top 10 customers represent 37% of total billing"), never a vague or generic
+  statement. Each item gets a small check/insight icon in the primary accent and tight, readable
+  line spacing — this is a reading-focused list, not a chart, so keep it text-first and avoid
+  decorative clutter. 3-5 insights is the right range; fewer reads as thin, more reads as noise.
 - Use `framer-motion` for restrained entrance/number transitions where it adds polish, not for
   distraction — a subtle fade/scale-in on mount is enough.
 
