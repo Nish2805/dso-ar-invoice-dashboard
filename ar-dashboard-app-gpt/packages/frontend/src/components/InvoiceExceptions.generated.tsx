@@ -52,8 +52,8 @@ export function InvoiceExceptions({ filters }: { filters?: DashboardFilters }) {
     content = <div className="space-y-4">
       <div className="relative overflow-hidden rounded-xl border border-amber-500/20 bg-gradient-to-br from-amber-500/10 via-amber-500/5 to-transparent p-4">
         <div className="flex items-start justify-between gap-3">
-          <div><p className="text-xs font-medium text-muted-foreground">High-value INV transactions</p><div className="mt-1 flex items-baseline gap-2"><span className="text-3xl font-semibold tracking-tight tabular-nums">{integer.format(high?.transactions ?? 0)}</span><span className="text-xs text-muted-foreground">above the 95th percentile</span></div></div>
-          <span className="rounded-lg bg-amber-500/15 p-2 text-warning"><AlertTriangle className="h-5 w-5" /></span>
+          <div><p className="text-xs font-medium text-muted-foreground">High-value INV transactions</p><div className="mt-1 flex items-baseline gap-2"><span className="text-3xl font-bold tracking-tight tabular-nums">{integer.format(high?.transactions ?? 0)}</span><span className="text-xs text-muted-foreground">above the 95th percentile</span></div></div>
+          <span className="rounded-lg bg-amber-500/15 p-2 text-amber-500"><AlertTriangle className="h-5 w-5" /></span>
         </div>
         <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-amber-500/15 pt-2 text-xs text-muted-foreground">
           <span>Threshold <strong className="font-medium text-foreground tabular-nums">{high?.threshold != null ? amount.format(high.threshold) : "Not available"}</strong></span>
@@ -73,10 +73,10 @@ export function InvoiceExceptions({ filters }: { filters?: DashboardFilters }) {
     </div>;
   }
 
-  return <motion.section initial={{ opacity: 0, y: 5 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25 }} className="overflow-hidden rounded-2xl border border-border bg-card shadow-container-2">
+  return <motion.section initial={{ opacity: 0, y: 5 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25 }} className="overflow-hidden rounded-2xl border border-blue-300/70 bg-gradient-to-br from-card to-blue-600/14 shadow-container-2">
     <div className="h-1 bg-gradient-to-r from-amber-500/70 via-amber-400/20 to-transparent" />
     <div className="p-5">
-      <header className="mb-4 flex items-center gap-3"><span className="rounded-xl border border-amber-500/20 bg-amber-500/10 p-2 text-warning"><AlertTriangle className="h-4 w-4" /></span><div><h2 className="text-visual-title font-visual-title">High-Value and Finalization Exceptions</h2><p className="mt-0.5 text-xs text-muted-foreground">Invoice-level review · current filter scope</p></div></header>
+      <header className="mb-4 flex items-center gap-3"><span className="rounded-xl border border-amber-500/20 bg-amber-500/10 p-2 text-amber-500"><AlertTriangle className="h-4 w-4" /></span><div><h2 className="text-visual-title font-visual-title font-bold">High-Value and Finalization Exceptions</h2><p className="mt-0.5 text-xs text-muted-foreground">Invoice-level review · current filter scope</p></div></header>
       {content}
     </div>
   </motion.section>;
