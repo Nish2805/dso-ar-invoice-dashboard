@@ -1,0 +1,6 @@
+EVALUATE
+    SUMMARIZECOLUMNS(
+        'Fact - AR Invoice'[Transaction Class],
+        "InvoiceCount", COUNTROWS('Fact - AR Invoice')
+    )
+ORDER BY 'Fact - AR Invoice'[Transaction Class] ASC

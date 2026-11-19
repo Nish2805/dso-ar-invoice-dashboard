@@ -1,0 +1,346 @@
+@layer fabric-visual-tokens, theme, base, fabric-visuals, components, utilities;
+
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+/* These tokens are consumed directly as CSS variables, so emit them
+   even when no Tailwind utility references them. */
+@theme static {
+  --color-brand:            #00c7b8;  /* DIEZ teal — pixel-sampled from the approved reference report; data only (bars, trend line), never chrome */
+  --color-brand-foreground: #00c7b8;  /* brand-colored content on standard surfaces */
+  --color-navy:             #000d5a;  /* DIEZ navy — pixel-sampled from the reference report; logo, headings */
+  --color-on-navy:          #ffffff;  /* text/icons on navy surfaces */
+  --color-sequential:       #2a78d6; /* DIEZ accent blue — KPI icon badges, buttons, links, active states. Kept distinctly blue per explicit feedback (not the reference report's muted indigo tab color). */
+  --color-sequential-soft:  rgba(42, 120, 214, 0.12);
+  --color-on-sequential:    #ffffff;
+  --color-hover:            rgba(10, 107, 98, 0.06);  /* row/cell hover surface in DataGrid + visuals */
+  --color-emphasis-foreground: #0d241f;  /* page and visual titles, KPI values */
+  --font-page-title: var(--font-heading);
+  --font-page-subtitle: var(--font-base);
+  --font-visual-title: var(--font-heading);
+  --font-visual-subtitle: var(--font-base);
+  --font-data-label: var(--font-base);
+  --text-page-title: var(--text-hero-800);
+  --text-page-subtitle: var(--text-400);
+  --text-visual-title: var(--text-500);
+  --text-visual-subtitle: var(--text-300);
+  --text-data-label: 11px;
+}
+
+@theme {
+  /* Color tokens — light theme (DIEZ brand: deep teal + warm paper surface)
+     Usage: bg-*, text-*, border-* (e.g. bg-brand text-on-brand). */
+  --color-background: #f8f8f8;                                       /* page background — pixel-sampled from the reference report */
+  --color-foreground: #0d241f;                                       /* default text */
+
+  --color-card: #ffffff;                                             /* card and elevated surfaces */
+
+  --color-on-brand: #ffffff;                                         /* text/icons on brand surfaces */
+
+  --color-muted: #e7f0ee;                                            /* subtle backgrounds */
+  --color-muted-foreground: #5b726d;                                 /* subdued text */
+
+  --color-accent: #e3f2ef;                                           /* accent highlights */
+
+  --color-destructive: #b3261e;                                      /* errors & destructive actions */
+  --color-destructive-foreground: #ffffff;
+
+  --color-success: #2f9e44;                                          /* success surfaces */
+  --color-success-foreground: #ffffff;
+
+  --color-warning: #b5790a;                                          /* exceptions / warnings — never reused as a series color */
+  --color-warning-foreground: #ffffff;
+
+  --color-border: #d6e4e1;                                           /* default border */
+  --color-ring: #2a78d6;                                             /* focus rings — matches the sequential accent */
+
+  /* Header brand gradient — deep navy to the sequential blue accent, chrome
+     only. Fixed-identity brand bar: stays blue in both themes rather than
+     flipping with --color-navy, which inverts for text-on-surface contrast. */
+  --color-header-from: #0a1958;
+  --color-header-via:  #15399e;
+
+  /* DIEZ gradient + glass tokens — chrome only, never used to encode data */
+  --color-gradient-from: #0a6b62;
+  --color-gradient-via: #0e8a7c;
+  --color-gradient-to: #13a394;
+  --color-glass-bg: rgba(255, 255, 255, 0.72);
+  --color-glass-border: rgba(10, 107, 98, 0.14);
+  --color-glow: rgba(19, 163, 148, 0.35);
+
+  /* Modern-SaaS soft/diffused shadows — low opacity, large blur, cool tint,
+     rather than Tailwind's sharper default elevation shadows. */
+  --shadow-container-2:  0 1px 2px 0 rgba(15, 23, 42, 0.04), 0 1px 1px 0 rgba(15, 23, 42, 0.03);
+  --shadow-container-4:  0 2px 8px -2px rgba(15, 23, 42, 0.06), 0 1px 2px 0 rgba(15, 23, 42, 0.04);
+  --shadow-container-8:  0 8px 24px -4px rgba(15, 23, 42, 0.10), 0 2px 6px -2px rgba(15, 23, 42, 0.06);
+  --shadow-container-16: 0 16px 48px -8px rgba(15, 23, 42, 0.16), 0 4px 12px -2px rgba(15, 23, 42, 0.08);
+
+  --radius-none: 0;
+  --radius-sm: calc(2px * var(--radius-scale, 1));
+  --radius-md: calc(4px * var(--radius-scale, 1));
+  --radius-lg: calc(6px * var(--radius-scale, 1));
+  --radius-xl: calc(8px * var(--radius-scale, 1));
+  --radius-2xl: calc(12px * var(--radius-scale, 1));
+  --radius-3xl: calc(16px * var(--radius-scale, 1));
+  --radius-4xl: calc(24px * var(--radius-scale, 1));
+  --radius-5xl: calc(32px * var(--radius-scale, 1));
+  --radius-6xl: calc(40px * var(--radius-scale, 1));
+  --radius-full: calc(9999px * var(--radius-scale, 1));
+  --radius: calc(6px * var(--radius-scale, 1));
+
+  /* Spacing base unit
+     Usage: p-*, m-*, gap-* (e.g. p-4 gap-3) */
+  --spacing: 4px;
+
+  /* Font Sizes — 100-based scale 
+     Usage: text-* (e.g. text-300, text-hero-900) */
+  --text-100: 10px;
+  --text-200: 12px;
+  --text-300: 14px;
+  --text-400: 16px;
+  --text-500: 20px;
+  --text-600: 24px;
+  --text-hero-700: 28px;
+  --text-hero-800: 32px;
+  --text-hero-900: 40px;
+  --text-hero-1000: 68px;
+
+  /* Line Heights — paired with font sizes
+     Usage: leading-* (e.g. leading-300) */
+  --leading-100: 14px;
+  --leading-200: 16px;
+  --leading-300: 20px;
+  --leading-400: 22px;
+  --leading-500: 28px;
+  --leading-600: 32px;
+  --leading-hero-700: 36px;
+  --leading-hero-800: 40px;
+  --leading-hero-900: 52px;
+  --leading-hero-1000: 92px;
+
+  /* Font Weights
+     Usage: font-* (e.g. font-semibold) */
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* Font Families — modern SaaS dashboard: one sans family throughout,
+     weight/tracking (not a serif/sans pairing) carries the hierarchy.
+     Usage: font-* (e.g. font-heading, font-base) */
+  --font-heading: 'Inter', 'Segoe UI', -apple-system,                /* headings, section titles, display text */
+    BlinkMacSystemFont, Roboto, 'Helvetica Neue', sans-serif;
+  --font-base: 'Inter', 'Segoe UI', -apple-system,                   /* body text, labels, UI controls */
+    BlinkMacSystemFont, Roboto, 'Helvetica Neue', sans-serif;
+  --font-monospace: 'JetBrains Mono', Consolas, 'Courier New',       /* code, pre-formatted text */
+    Courier, monospace;
+  --font-numeric: 'Inter', 'Segoe UI', -apple-system,                /* KPI values, numeric displays */
+    BlinkMacSystemFont, Roboto, 'Helvetica Neue', sans-serif;
+
+  /* Icon Sizes — 100-based scale
+     Usage: icon-size-* custom utility (e.g. icon-size-200) */
+  --icon-size-100: 12px;
+  --icon-size-200: 16px;
+  --icon-size-300: 20px;
+  --icon-size-400: 24px;
+  --icon-size-500: 28px;
+  --icon-size-600: 32px;
+  --icon-size-700: 48px;
+}
+
+@utility gap-grid {
+  gap: var(--grid-gap, calc(var(--spacing) * 4));
+}
+
+@utility icon-size-* {
+  width: --value(--icon-size-*);
+  height: --value(--icon-size-*);
+}
+
+@layer base {
+  .dark {
+    /* Color tokens — dark theme (DIEZ brand: deep slate-navy surface + bright
+       blue accent, matching the blue header). Card is pushed noticeably
+       lighter than the page background — a black shadow does nothing to
+       separate two near-black tones, so the light/dark CONTRAST between
+       background and card is what has to carry elevation here, not the
+       shadow — plus a visible (not just tonal) border so cards read as
+       distinct surfaces rather than a flat wash. */
+    --color-background: #070b16;
+    --color-foreground: #eef2fb;
+
+    --color-card: #121a2e;
+
+    --color-on-brand: #06201c;
+
+    --color-muted: #1a2338;
+    --color-muted-foreground: #96a3c2;
+
+    --color-accent: #1e2a47;
+
+    --color-destructive: #ff8a80;
+    --color-destructive-foreground: #1a0604;
+
+    --color-success: #69db7c;
+    --color-success-foreground: #072d0e;
+
+    --color-warning: #ffcc66;
+    --color-warning-foreground: #2b1c00;
+
+    --color-border: #28335a;
+    --color-ring: #5b9fef;
+
+    --color-brand:            #00c7b8;
+    --color-brand-foreground: #00c7b8;
+    --color-navy:             #8fb8ff;
+    --color-on-navy:          #06142a;
+    --color-sequential:       #5b9fef;
+    --color-sequential-soft:  rgba(91, 159, 239, 0.18);
+    --color-on-sequential:    #06142a;
+    --color-hover:            rgba(91, 159, 239, 0.1);
+    --color-emphasis-foreground: #f5f8ff;
+
+    --color-header-from: #060d2b;
+    --color-header-via:  #0f2d79;
+
+    --color-gradient-from: #0d3d38;
+    --color-gradient-via: #15655b;
+    --color-gradient-to: #3fcab8;
+    --color-glass-bg: rgba(18, 26, 46, 0.68);
+    --color-glass-border: rgba(91, 159, 239, 0.18);
+    --color-glow: rgba(91, 159, 239, 0.4);
+
+    /* Dark cards sit close in value to the dark page background, so these
+       lean on higher-opacity black for separation instead of the light
+       theme's low-opacity cool tint. */
+    --shadow-container-2:  0 1px 2px 0 rgba(0, 0, 0, 0.24), 0 1px 1px 0 rgba(0, 0, 0, 0.18);
+    --shadow-container-4:  0 2px 8px -2px rgba(0, 0, 0, 0.32), 0 1px 2px 0 rgba(0, 0, 0, 0.2);
+    --shadow-container-8:  0 8px 24px -4px rgba(0, 0, 0, 0.4), 0 2px 6px -2px rgba(0, 0, 0, 0.28);
+    --shadow-container-16: 0 16px 48px -8px rgba(0, 0, 0, 0.5), 0 4px 12px -2px rgba(0, 0, 0, 0.32);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply text-foreground antialiased;
+    background-color: var(--color-background);
+    /* Barely-there wash, not a design centerpiece — derived from the brand
+       color mixed into the page background so it stays correct in both
+       themes without a separate dark-mode override. */
+    background-image: radial-gradient(
+      ellipse 1100px 700px at 12% -8%,
+      color-mix(in srgb, var(--color-brand) 7%, var(--color-background)),
+      transparent 60%
+    );
+  }
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+/* ---- Scroll-story primitives ------------------------------------------ */
+
+@layer components {
+  /* Modern-SaaS card titles: Inter now carries the heading role, so weight
+     and tight tracking (not a serif's built-in contrast) supply the visual
+     weight that `--font-visual-title` used to get for free from Fraunces. */
+  .font-visual-title {
+    font-weight: var(--font-weight-bold);
+    letter-spacing: -0.01em;
+  }
+
+  /* Thin, theme-aware scrollbar for in-card scroll areas — replaces the
+     browser's default (stark white on a dark card) with a muted, low-contrast
+     thumb that matches the surrounding theme in both light and dark mode. */
+  .themed-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-muted-foreground) transparent;
+  }
+
+  .themed-scrollbar::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .themed-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .themed-scrollbar::-webkit-scrollbar-thumb {
+    background-color: var(--color-muted-foreground);
+    border-radius: var(--radius-full);
+    opacity: 0.5;
+  }
+
+  .glass-card {
+    background: var(--color-glass-bg);
+    border: 1px solid var(--color-glass-border);
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+  }
+
+  .brand-gradient-text {
+    background-image: linear-gradient(100deg, var(--color-gradient-from), var(--color-gradient-via) 55%, var(--color-gradient-to));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+  }
+
+  .reveal-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Brand header — a deep-navy-to-sequential-blue gradient with a soft
+     highlight glow in the top-right corner, fixed-blue identity in both
+     themes rather than flipping with the page surface. */
+  .diez-pattern-header {
+    background-color: var(--color-header-from);
+    background-image:
+      radial-gradient(ellipse 640px 260px at 100% 0%, rgba(255, 255, 255, 0.14), transparent 70%),
+      linear-gradient(120deg, var(--color-header-from) 0%, var(--color-header-via) 55%, var(--color-sequential) 100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+@media print {
+  .print-hide {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff;
+  }
+}
+
+/* Invoice Details table header — DIEZ sequential blue. Deliberately
+   unlayered + !important: DataGrid's own Griffel-generated styles set
+   `th` background-color via `var(--dg-header-bg, var(--color-muted))`,
+   and scoping that custom property on an ancestor wrapper alone proved
+   unreliable against Griffel's injected stylesheet, so this targets the
+   rendered header cells directly instead. */
+#invoice-details th {
+  background-color: var(--color-sequential) !important;
+  color: var(--color-on-sequential) !important;
+}

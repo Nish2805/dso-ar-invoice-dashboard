@@ -1,0 +1,22 @@
+DEFINE
+    VAR _Filtered =
+        CALCULATETABLE(
+            'Fact - AR Invoice'
+            /*FILTERS*/
+        )
+    VAR _ByCustomer =
+        SUMMARIZECOLUMNS(
+            'Dim - Customer'[Customer Account ID],
+            _Filtered,
+            "Amount", SUM('Fact - AR Invoice'[Line_ExtendedAmount])
+        )
+    VAR _Top10 = TOPN(10, _ByCustomer, [Amount], DESC)
+    VAR _Top10Total = SUMX(_Top10, [Amount])
+    VAR _GrandTotal = SUMX(_ByCustomer, [Amount])
+    VAR _RestTotal = _GrandTotal - _Top10Total
+
+EVALUATE
+    UNION(
+        ROW("segment", "Top 10 Customers", "Amount", _Top10Total),
+        ROW("segment", "Rest", "Amount", _RestTotal)
+    )

@@ -1,0 +1,18 @@
+EVALUATE
+    ROW(
+        "entity_amount",
+        CALCULATE(
+            SUM('Fact - AR Invoice'[Line_ExtendedAmount]),
+            FILTER('Dim - Business Unit', 'Dim - Business Unit'[Business Name] = "Dubai Silicon Oasis BU (DSO)")
+        ),
+        "invoicetype_amount",
+        CALCULATE(
+            SUM('Fact - AR Invoice'[Line_ExtendedAmount]),
+            FILTER('Dim - Record Type', 'Dim - Record Type'[Name] = "GSD Services INV")
+        ),
+        "source_amount",
+        CALCULATE(
+            SUM('Fact - AR Invoice'[Line_ExtendedAmount]),
+            FILTER('Dim - AR Invoice Source', 'Dim - AR Invoice Source'[Name] = "Salesforce")
+        )
+    )

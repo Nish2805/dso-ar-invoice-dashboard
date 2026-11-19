@@ -1,0 +1,273 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>AR Dashboard Architecture</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+  :root {
+    --bg: #f5f8f7;
+    --surface: #ffffff;
+    --surface-alt: #eef4f3;
+    --border: #d9e3e1;
+    --ink: #0d1b1a;
+    --ink-soft: #526b66;
+    --ink-faint: #7c9490;
+    --navy: #0a1a4d;
+    --teal: #00968a;
+    --teal-fill: #00c7b8;
+    --blue: #2a78d6;
+    --indigo: #5b5bd6;
+    --amber: #b5790a;
+    --slate: #44546b;
+    --shadow: 0 1px 2px rgba(13, 27, 26, 0.04), 0 8px 24px -8px rgba(13, 27, 26, 0.10);
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #070f0e; --surface: #122522; --surface-alt: #0d1b19; --border: #284e47;
+      --ink: #eef5f3; --ink-soft: #9fb8b1; --ink-faint: #6e8984;
+      --navy: #8fb2ff; --teal: #2fe0c9; --teal-fill: #00c7b8; --blue: #6fa8ff;
+      --indigo: #9b9bf0; --amber: #ffcc66; --slate: #aab6cc;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 12px 32px -8px rgba(0,0,0,.5);
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #070f0e; --surface: #122522; --surface-alt: #0d1b19; --border: #284e47;
+    --ink: #eef5f3; --ink-soft: #9fb8b1; --ink-faint: #6e8984;
+    --navy: #8fb2ff; --teal: #2fe0c9; --teal-fill: #00c7b8; --blue: #6fa8ff;
+    --indigo: #9b9bf0; --amber: #ffcc66; --slate: #aab6cc;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 12px 32px -8px rgba(0,0,0,.5);
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 28px 44px;
+  }
+  .page { max-width: 1220px; margin: 0 auto; }
+
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--teal); margin: 0 0 8px;
+  }
+  .eyebrow::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--teal-fill); }
+  h1 {
+    margin: 0 0 8px; font-weight: 800; letter-spacing: -.02em; text-wrap: balance;
+    font-size: clamp(22px, 3.4vw, 29px); color: var(--navy); line-height: 1.15;
+  }
+  .lede { margin: 0 0 20px; color: var(--ink-soft); font-size: 14.5px; line-height: 1.6; max-width: 80ch; }
+
+  figure { margin: 0; }
+  .diagram-frame {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+    box-shadow: var(--shadow); padding: 10px; overflow-x: auto;
+  }
+  svg.diagram { display: block; width: 100%; height: auto; min-width: 960px; }
+
+  figcaption { margin-top: 10px; font-size: 12.5px; color: var(--ink-faint); line-height: 1.6; }
+
+  footer.foot {
+    margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--border);
+    font-size: 12px; color: var(--ink-faint);
+  }
+
+  svg text { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; fill: var(--ink); }
+  svg .mono { font-family: 'JetBrains Mono', ui-monospace, Consolas, monospace; }
+  svg .sub { fill: var(--ink-soft); }
+  svg .faint { fill: var(--ink-faint); }
+  svg .boundary { stroke: var(--ink-faint); fill: none; }
+  svg .inner-boundary { stroke: var(--border); fill: var(--surface-alt); opacity: .5; }
+  svg .edge { stroke: var(--ink-soft); fill: none; }
+  svg .node-box { fill: var(--surface); stroke: var(--border); }
+  /* Presentation attributes (fill="#fff") lose to any CSS rule, including
+     the plain `svg text` one above — so white-on-dark labels need an
+     actual class to win the specificity fight. */
+  svg text.on-dark { fill: #fff; }
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+
+<div class="page">
+  <p class="eyebrow">System architecture</p>
+  <h1>End-to-end flow, filters included</h1>
+  <p class="lede">
+    How a request actually moves: signing in, what happens when a filter changes, where the
+    DAX queries themselves live, and how the answer makes it back onto the screen.
+  </p>
+
+  <figure>
+    <div class="diagram-frame">
+      <svg class="diagram" viewBox="0 0 1380 800" role="img"
+           aria-label="A user signs in through Microsoft Entra ID and opens the AR Invoice Analysis Fabric App. Inside the app, changing a filter or clicking a chart updates shared Filter State, which every component's Query Builder reads to assemble its own DAX query from a template file stored in the app. The finished query runs through a Semantic Model Connector against the DIEZ-Finance semantic model, which reads live from the LH_DIEZ_CRM Lakehouse. The resulting rows travel back along a clear return path below the main flow and the Visual Components re-render. A separate lane at the bottom shows how a code change is deployed.">
+
+        <defs>
+          <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 Z" fill="currentColor" />
+          </marker>
+        </defs>
+
+        <!-- ===== Auth strip ===== -->
+        <circle cx="40" cy="42" r="14" fill="none" stroke="var(--slate)" stroke-width="1.8"/>
+        <path d="M24 70 q16 -18 32 0" fill="none" stroke="var(--slate)" stroke-width="1.8" stroke-linecap="round"/>
+        <text x="40" y="92" font-size="11" text-anchor="middle" class="sub">User</text>
+
+        <path class="edge" marker-end="url(#arrow)" d="M70,42 L150,42" stroke-width="1.4"/>
+        <text x="80" y="34" font-size="10.5" class="sub">1 sign in</text>
+
+        <rect x="150" y="18" width="210" height="48" rx="9" class="node-box" stroke-width="1.3"/>
+        <rect x="162" y="29" width="26" height="26" rx="7" fill="var(--indigo)"/>
+        <path d="M175 36 a6 6 0 1 0 0.01 0 M170 49 q5 -6 10 0" stroke="#fff" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+        <text x="198" y="38" font-size="11.5" font-weight="700">Microsoft Entra ID</text>
+        <text x="198" y="53" font-size="10" class="sub">Tenant single sign-on</text>
+
+        <path class="edge" marker-end="url(#arrow)" d="M360,42 L410,42 L410,96" stroke-width="1.4"/>
+        <text x="368" y="34" font-size="10.5" class="sub">2 session token</text>
+        <text x="420" y="75" font-size="10.5" class="sub">3 opens the app</text>
+
+        <!-- ===== Outer Fabric boundary ===== -->
+        <rect x="20" y="100" width="1340" height="560" rx="14" class="boundary" stroke-dasharray="6 5" stroke-width="1.5"/>
+        <rect x="20" y="100" width="300" height="32" rx="8" fill="var(--navy)"/>
+        <text x="34" y="121" font-size="12.5" font-weight="700" class="on-dark">MICROSOFT FABRIC</text>
+
+        <!-- ===== Fabric App sub-boundary ===== -->
+        <rect x="50" y="165" width="560" height="350" rx="12" class="inner-boundary" stroke-width="1.3"/>
+        <text x="66" y="188" font-size="12" font-weight="700" fill="var(--navy)">AR INVOICE ANALYSIS — FABRIC APP (REACT)</text>
+
+        <!-- A: Visual Components -->
+        <rect x="80" y="202" width="215" height="95" rx="10" class="node-box" stroke-width="1.3"/>
+        <rect x="94" y="214" width="30" height="30" rx="8" fill="var(--blue)"/>
+        <rect x="102" y="222" width="14" height="10" rx="2" fill="none" stroke="#fff" stroke-width="1.4"/>
+        <line x1="102" y1="227" x2="116" y2="227" stroke="#fff" stroke-width="1.1"/>
+        <text x="134" y="226" font-size="12.5" font-weight="700">Visual Components</text>
+        <text x="94" y="256" font-size="10.3" class="faint">KPI tiles, trend charts, breakdown</text>
+        <text x="94" y="270" font-size="10.3" class="faint">lists, tables — 14 sections in all</text>
+        <text x="94" y="286" font-size="10.3" class="sub">What the user sees and clicks</text>
+
+        <!-- A -> B: trigger -->
+        <path class="edge" marker-end="url(#arrow)" d="M295,250 L365,250" stroke-width="1.4"/>
+        <text x="330" y="240" font-size="9.5" class="sub" text-anchor="middle">a dropdown</text>
+        <text x="330" y="263" font-size="9.5" class="sub" text-anchor="middle">or a click</text>
+
+        <!-- B: Filter State -->
+        <rect x="365" y="202" width="215" height="95" rx="10" class="node-box" stroke-width="1.3"/>
+        <rect x="379" y="214" width="30" height="30" rx="8" fill="var(--blue)"/>
+        <path d="M385 222 h18 l-7 9 v8 h-4 v-8 z" fill="#fff"/>
+        <text x="419" y="226" font-size="12.5" font-weight="700">Filter State</text>
+        <text x="379" y="256" font-size="10.3" class="faint">Entity, invoice type, year, month,</text>
+        <text x="379" y="270" font-size="10.3" class="faint">customer, source — kept in the URL</text>
+        <text x="379" y="286" font-size="10.3" class="sub">Shared by every component</text>
+
+        <!-- B -> C -->
+        <path class="edge" marker-end="url(#arrow)" d="M473,297 L473,330" stroke-width="1.4"/>
+        <text x="483" y="318" font-size="10" class="sub">every component re-reads it</text>
+
+        <!-- C: Query Builder -->
+        <rect x="80" y="330" width="500" height="105" rx="10" class="node-box" stroke-width="1.6" stroke="var(--teal-fill)"/>
+        <rect x="94" y="342" width="30" height="30" rx="8" fill="var(--teal-fill)"/>
+        <path d="M100 350 l6 6 l-6 6 M114 362 h8" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="134" y="354" font-size="12.5" font-weight="700">Query Builder</text>
+        <rect x="486" y="340" width="82" height="20" rx="10" fill="var(--teal-fill)"/>
+        <text x="527" y="354" font-size="9.5" class="on-dark" text-anchor="middle" font-weight="700">DAX LIVES HERE</text>
+        <text x="94" y="377" font-size="11" class="sub">Each component has its own .dax template, bundled inside the app</text>
+        <text x="94" y="392" font-size="11" class="sub">itself — not in a database. The current filter state is spliced in as</text>
+        <text x="94" y="407" font-size="11" class="sub">a CALCULATETABLE / FILTER() clause, producing one finished query.</text>
+        <text x="94" y="425" font-size="10.5" class="mono faint">e.g. kpis.dax + { year: 2026 } → one ready-to-run DAX string</text>
+
+        <!-- C -> connector -->
+        <path class="edge" marker-end="url(#arrow)" d="M580,382 L646,382" stroke-width="1.4"/>
+        <text x="613" y="374" font-size="9.5" class="sub" text-anchor="middle">sends query</text>
+
+        <!-- Connector -->
+        <rect x="646" y="357" width="140" height="50" rx="9" class="node-box" stroke-width="1.3"/>
+        <text x="716" y="378" font-size="11" font-weight="700" text-anchor="middle">Semantic Model</text>
+        <text x="716" y="392" font-size="11" font-weight="700" text-anchor="middle">Connector</text>
+        <text x="716" y="403" font-size="9" class="faint" text-anchor="middle">runs as the signed-in user</text>
+
+        <path class="edge" marker-end="url(#arrow)" d="M786,382 L824,382" stroke-width="1.4"/>
+
+        <!-- Semantic Model -->
+        <rect x="824" y="310" width="230" height="140" rx="12" class="node-box" stroke-width="1.6"/>
+        <rect x="840" y="326" width="36" height="36" rx="9" fill="var(--teal-fill)"/>
+        <ellipse cx="858" cy="336" rx="10" ry="4" fill="none" stroke="#fff" stroke-width="1.5"/>
+        <path d="M848 336 v12 a10 4 0 0 0 20 0 v-12" fill="none" stroke="#fff" stroke-width="1.5"/>
+        <text x="886" y="340" font-size="13" font-weight="700">DIEZ-Finance</text>
+        <text x="886" y="355" font-size="10.5" class="sub">Semantic model (Power BI)</text>
+        <line x1="840" y1="374" x2="1038" y2="374" stroke="var(--border)"/>
+        <text x="840" y="392" font-size="10.5" class="faint">One published dataset — the same</text>
+        <text x="840" y="406" font-size="10.5" class="faint">one Finance already trusts</text>
+        <text x="840" y="426" font-size="10" class="faint">Answers the DAX query, live</text>
+
+        <!-- Semantic model -> Lakehouse -->
+        <path class="edge" marker-end="url(#arrow)" d="M1054,380 L1092,380" stroke-width="1.4"/>
+
+        <!-- Lakehouse boundary -->
+        <rect x="1092" y="165" width="268" height="350" rx="12" class="boundary" stroke-width="1.3"/>
+        <rect x="1092" y="165" width="268" height="30" rx="8" fill="var(--navy)"/>
+        <text x="1106" y="185" font-size="11" font-weight="700" class="on-dark">FABRIC LAKEHOUSE</text>
+        <text x="1106" y="212" font-size="10.5" class="faint">LH_DIEZ_CRM</text>
+
+        <rect x="1106" y="226" width="240" height="34" rx="7" class="node-box"/>
+        <text x="1226" y="248" font-size="11" font-weight="700" text-anchor="middle">Fact - AR Invoice</text>
+        <text x="1106" y="282" font-size="11" class="sub">· Dim - Customer</text>
+        <text x="1106" y="302" font-size="11" class="sub">· Dim - Business Unit</text>
+        <text x="1106" y="322" font-size="11" class="sub">· Dim - Record Type</text>
+        <text x="1106" y="342" font-size="11" class="sub">· Dim - AR Invoice Source</text>
+        <text x="1106" y="362" font-size="11" class="sub">· Dim - Dates</text>
+
+        <text x="1106" y="400" font-size="10" class="faint">377K+ invoice lines — never</text>
+        <text x="1106" y="414" font-size="10" class="faint">copied into the app, only read</text>
+
+        <!-- ===== Return path — routed through a clear band below the Query
+             Builder, well clear of every box and label above it ===== -->
+        <path class="edge" d="M939,450 L939,472 L210,472 L210,297" fill="none" stroke-width="1.6" marker-end="url(#arrow)"/>
+        <rect x="430" y="458" width="290" height="20" rx="5" fill="var(--surface)"/>
+        <text x="575" y="472" font-size="10.5" class="sub" text-anchor="middle">rows come back → components re-render on screen</text>
+
+        <text x="66" y="500" font-size="11" class="faint">Chart clicks work the same way as a dropdown: they also just update Filter State at step 1 — the rest of the loop is identical.</text>
+
+        <!-- ===== Deploy lane ===== -->
+        <line x1="40" y1="684" x2="1340" y2="684" stroke="var(--border)"/>
+        <text x="40" y="709" font-size="12" font-weight="800" fill="var(--navy)">SHIPPING A CHANGE</text>
+        <text x="40" y="725" font-size="10.5" class="faint">republishes the app only — the data layer above is never touched</text>
+
+        <rect x="40" y="739" width="165" height="46" rx="9" class="node-box"/>
+        <text x="122" y="758" font-size="11" font-weight="700" text-anchor="middle">Developer edits</text>
+        <text x="122" y="774" font-size="10" class="faint" text-anchor="middle">code locally</text>
+
+        <path class="edge" marker-end="url(#arrow)" d="M205,762 L242,762" stroke-width="1.3"/>
+
+        <rect x="242" y="739" width="185" height="46" rx="9" class="node-box"/>
+        <text x="334" y="758" font-size="11" font-weight="700" text-anchor="middle" class="mono">npx rayfin up</text>
+        <text x="334" y="774" font-size="10" class="faint" text-anchor="middle">builds &amp; packages</text>
+
+        <path class="edge" marker-end="url(#arrow)" d="M427,762 L464,762" stroke-width="1.3"/>
+
+        <rect x="464" y="739" width="205" height="46" rx="9" class="node-box"/>
+        <text x="566" y="758" font-size="11" font-weight="700" text-anchor="middle">Fabric App Backend</text>
+        <text x="566" y="774" font-size="10" class="faint" text-anchor="middle">republishes static hosting</text>
+
+        <path class="edge" marker-end="url(#arrow)" d="M669,762 L706,762" stroke-width="1.3"/>
+
+        <rect x="706" y="739" width="185" height="46" rx="9" fill="var(--teal-fill)"/>
+        <text x="798" y="758" font-size="11" font-weight="700" text-anchor="middle" class="on-dark">Live — same URL</text>
+        <text x="798" y="774" font-size="10" text-anchor="middle" class="on-dark" opacity=".85">seconds, no downtime</text>
+
+      </svg>
+    </div>
+    <figcaption>
+      The teal-outlined Query Builder is where the DAX itself is stored — as template files
+      shipped inside the app, not in any database. Everything to its left is state the browser
+      already has; everything to its right is a live round trip to Fabric. The return path along
+      the bottom shows how the answer gets back onto the screen.
+    </figcaption>
+  </figure>
+
+  <footer class="foot">AR Invoice Analysis — Dubai Silicon Oasis · DIEZ-Finance</footer>
+</div>
+
+</body></html>

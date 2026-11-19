@@ -1,0 +1,23 @@
+DEFINE
+    VAR _Filtered =
+        CALCULATETABLE(
+            'Fact - AR Invoice'
+            /*FILTERS*/
+        )
+    VAR _PerInvoice =
+        SUMMARIZECOLUMNS(
+            'Fact - AR Invoice'[Transaction Number],
+            _Filtered,
+            "InvoiceTotal", SUM('Fact - AR Invoice'[Line_ExtendedAmount])
+        )
+    VAR _DistinctCustomers = CALCULATE(DISTINCTCOUNT('Fact - AR Invoice'[Bill To Customer ID]), _Filtered)
+    VAR _TotalAmount = CALCULATE(SUM('Fact - AR Invoice'[Line_ExtendedAmount]), _Filtered)
+    VAR _InvoiceCount = CALCULATE([# AR Invoices], _Filtered)
+
+EVALUATE
+    ROW(
+        "median_invoice_value", MEDIANX(_PerInvoice, [InvoiceTotal]),
+        "invoices_per_customer", DIVIDE(_InvoiceCount, _DistinctCustomers),
+        "amount_per_customer", DIVIDE(_TotalAmount, _DistinctCustomers),
+        "distinct_customers", _DistinctCustomers
+    )

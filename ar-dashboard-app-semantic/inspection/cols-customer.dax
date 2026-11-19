@@ -1,0 +1,5 @@
+EVALUATE
+    SELECTCOLUMNS(
+        FILTER(INFO.VIEW.COLUMNS(), [Table] = "Dim - Customer" && NOT [IsHidden]),
+        "Column", [Name], "DataType", [DataType]
+    )

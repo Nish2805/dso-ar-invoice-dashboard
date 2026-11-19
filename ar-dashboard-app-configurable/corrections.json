@@ -1,0 +1,9 @@
+[
+  {
+    "date": "2026-11-16",
+    "visualId": "monthly-invoice-trend",
+    "wasWrong": "Generated component imported from 'recharts' and a nonexistent '../hooks/useSemanticModelQuery' hook returning { data: Row[], loading, error }",
+    "shouldBe": "This project's real hook is @/hooks/use-semantic-model-query, returns { data, isLoading, error } where data is { status: 'success', table: { columns, rows } } | { status: 'error', error }. Charts use @microsoft/fabric-visuals' VegaVisual (or the shared RankedBarList component for ranked bars) — never recharts.",
+    "note": "02-codegen.md only described these conventions in prose, with no real code shown, so GPT fell back on generic React-dashboard patterns instead of this project's actual ones. Fixed by rewriting the prompt with real embedded code examples for every visual type."
+  }
+]

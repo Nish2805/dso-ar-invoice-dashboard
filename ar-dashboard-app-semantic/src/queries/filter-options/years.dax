@@ -1,0 +1,9 @@
+EVALUATE
+    FILTER(
+        SUMMARIZECOLUMNS(
+            'Dim - Dates'[Year],
+            "InvoiceCount", CALCULATE(COUNTROWS('Fact - AR Invoice'))
+        ),
+        [InvoiceCount] > 0 && NOT ISBLANK('Dim - Dates'[Year])
+    )
+ORDER BY 'Dim - Dates'[Year] ASC

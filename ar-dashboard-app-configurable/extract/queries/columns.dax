@@ -1,0 +1,9 @@
+// Deliberately NOT filtering out hidden columns: a hidden column still works fine in direct DAX
+// (e.g. 'Fact - AR Invoice'[Transaction Number] is hidden from the report UI but is exactly what
+// invoice-details.dax queries directly) — "hidden" means hidden from the report canvas, not
+// inaccessible to DAX. Excluding them would hide the raw fact-table columns codegen needs most.
+EVALUATE
+    SELECTCOLUMNS(
+        INFO.VIEW.COLUMNS(),
+        "Table", [Table], "Column", [Name], "DataType", [DataType], "IsHidden", [IsHidden]
+    )

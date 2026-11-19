@@ -1,0 +1,23 @@
+DEFINE
+    VAR _Filtered =
+        CALCULATETABLE(
+            'Fact - AR Invoice'
+        )
+
+EVALUATE
+    TOPN(
+        20,
+        SELECTCOLUMNS(
+            _Filtered,
+            "AccountNumber", RELATED('Dim - Customer'[Account Number]),
+            "AccountName", RELATED('Dim - Customer'[PartyName]),
+            "TrxNumber", 'Fact - AR Invoice'[TrxNumber],
+            "TrxDate", 'Fact - AR Invoice'[Transaction Date],
+            "TrxClass", 'Fact - AR Invoice'[Transaction Class],
+            "LineType", 'Fact - AR Invoice'[Line Type],
+            "Amount", 'Fact - AR Invoice'[Line_ExtendedAmount]
+        ),
+        [TrxDate], DESC,
+        [TrxNumber], DESC
+    )
+ORDER BY [TrxDate] DESC, [TrxNumber] DESC

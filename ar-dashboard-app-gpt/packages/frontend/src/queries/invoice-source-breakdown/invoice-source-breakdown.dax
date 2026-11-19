@@ -1,0 +1,20 @@
+EVALUATE
+TOPN(
+    10,
+    FILTER(
+        SUMMARIZECOLUMNS(
+            'Dim - AR Invoice Source'[Name],
+            CALCULATETABLE(
+                'Fact - AR Invoice'
+                /*FILTERS*/
+            ),
+            "InvoiceAmount", 'Fact - AR Invoice'[AR Invoice Amount]
+        ),
+        NOT ISBLANK('Dim - AR Invoice Source'[Name])
+            && 'Dim - AR Invoice Source'[Name] <> ""
+            && NOT ISBLANK([InvoiceAmount])
+    ),
+    [InvoiceAmount], DESC,
+    'Dim - AR Invoice Source'[Name], ASC
+)
+ORDER BY [InvoiceAmount] DESC, 'Dim - AR Invoice Source'[Name] ASC

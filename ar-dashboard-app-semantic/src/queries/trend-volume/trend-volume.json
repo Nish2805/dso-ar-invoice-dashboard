@@ -1,0 +1,66 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": "container",
+  "height": "container",
+  "layer": [
+    {
+      "mark": { "type": "area", "opacity": 0.14, "interpolate": "monotone" },
+      "encoding": {
+        "color": { "value": "#00c7b8" }
+      },
+      "transform": [{ "filter": "datum.series === 'Current Year'" }]
+    },
+    {
+      "mark": { "type": "line", "interpolate": "monotone", "strokeWidth": 2.5 },
+      "encoding": {
+        "strokeDash": {
+          "field": "series",
+          "type": "nominal",
+          "scale": { "domain": ["Current Year", "Prior Year"], "range": [[1, 0], [6, 3]] },
+          "legend": null
+        }
+      }
+    },
+    {
+      "mark": { "type": "point", "filled": true, "size": 55 },
+      "params": [
+        {
+          "name": "monthBrush",
+          "select": { "type": "interval", "encodings": ["x"] }
+        }
+      ]
+    }
+  ],
+  "encoding": {
+    "x": {
+      "field": "month",
+      "type": "ordinal",
+      "title": null,
+      "axis": {
+        "labelExpr": "['','Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][datum.value]",
+        "grid": false
+      }
+    },
+    "y": {
+      "field": "count",
+      "type": "quantitative",
+      "title": "Invoice Count",
+      "axis": { "format": "~s" }
+    },
+    "color": {
+      "field": "series",
+      "type": "nominal",
+      "title": "Year",
+      "scale": { "domain": ["Current Year", "Prior Year"], "range": ["#00c7b8", "#9fb8b4"] },
+      "legend": { "orient": "top", "title": null }
+    },
+    "tooltip": [
+      { "field": "series", "title": "Year" },
+      { "field": "month", "title": "Month" },
+      { "field": "count", "title": "Invoices", "format": ",.0f" }
+    ]
+  },
+  "config": {
+    "view": { "stroke": "transparent" }
+  }
+}

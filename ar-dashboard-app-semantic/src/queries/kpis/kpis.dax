@@ -1,0 +1,43 @@
+DEFINE
+    VAR _Filtered =
+        CALCULATETABLE(
+            'Fact - AR Invoice'
+            /*FILTERS*/
+        )
+    VAR _PerInvoice =
+        SUMMARIZECOLUMNS(
+            'Fact - AR Invoice'[Transaction Number],
+            'Fact - AR Invoice'[Transaction Class],
+            _Filtered,
+            "InvoiceTotal", SUM('Fact - AR Invoice'[Line_ExtendedAmount])
+        )
+    VAR _YearTotals =
+        SUMMARIZECOLUMNS(
+            'Dim - Dates'[Year],
+            _Filtered,
+            "YearTotal", [AR Invoice Amount]
+        )
+    VAR _TopTwoYears = TOPN(2, _YearTotals, [Year], DESC)
+    VAR _CurrYear = MAXX(_TopTwoYears, [Year])
+    VAR _CurrTotal = MAXX(FILTER(_TopTwoYears, [Year] = _CurrYear), [YearTotal])
+    VAR _PrevRows = FILTER(_TopTwoYears, [Year] <> _CurrYear)
+    VAR _PrevYear = IF(COUNTROWS(_PrevRows) > 0, MAXX(_PrevRows, [Year]))
+    VAR _PrevTotal = IF(COUNTROWS(_PrevRows) > 0, MAXX(_PrevRows, [YearTotal]))
+    VAR _YoyGrowthPct =
+        IF(
+            NOT ISBLANK(_PrevTotal) && _PrevTotal <> 0,
+            DIVIDE(_CurrTotal - _PrevTotal, ABS(_PrevTotal)) * 100
+        )
+
+EVALUATE
+    ROW(
+        "total_amount", CALCULATE(SUM('Fact - AR Invoice'[Line_ExtendedAmount]), _Filtered),
+        "invoice_count", CALCULATE([# AR Invoices], _Filtered),
+        "avg_invoice_value", AVERAGEX(_PerInvoice, [InvoiceTotal]),
+        "largest_invoice", MAXX(_PerInvoice, [InvoiceTotal]),
+        "smallest_invoice", MINX(_PerInvoice, [InvoiceTotal]),
+        "credit_memo_total", CALCULATE(SUM('Fact - AR Invoice'[Line_ExtendedAmount]), _Filtered, 'Fact - AR Invoice'[Transaction Class] = "CM"),
+        "yoy_growth_pct", _YoyGrowthPct,
+        "yoy_current_year", _CurrYear,
+        "yoy_previous_year", _PrevYear
+    )

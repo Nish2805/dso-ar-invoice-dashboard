@@ -1,0 +1,21 @@
+DEFINE
+    VAR _Filtered =
+        CALCULATETABLE(
+            'Fact - AR Invoice'
+            /*FILTERS*/
+        )
+
+EVALUATE
+    TOPN(
+        15,
+        FILTER(
+            SUMMARIZECOLUMNS(
+                'Dim - Record Type'[Name],
+                _Filtered,
+                "Amount", SUM('Fact - AR Invoice'[Line_ExtendedAmount])
+            ),
+            NOT ISBLANK([Amount])
+        ),
+        [Amount], DESC
+    )
+ORDER BY [Amount] DESC

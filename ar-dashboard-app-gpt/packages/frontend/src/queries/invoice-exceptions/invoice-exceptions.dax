@@ -1,0 +1,58 @@
+DEFINE
+    VAR FilteredInvoices =
+        CALCULATETABLE(
+            'Fact - AR Invoice'
+            /*FILTERS*/
+        )
+    VAR InvoiceTotals =
+        GROUPBY(
+            FILTER(
+                FilteredInvoices,
+                'Fact - AR Invoice'[Transaction Class] = "INV"
+                    && NOT ISBLANK('Fact - AR Invoice'[Line_ExtendedAmount])
+            ),
+            'Fact - AR Invoice'[Customer Transaction ID],
+            "InvoiceTotal", SUMX(CURRENTGROUP(), 'Fact - AR Invoice'[Line_ExtendedAmount])
+        )
+    VAR EligibleCount = COUNTROWS(InvoiceTotals)
+    VAR Threshold = IF(EligibleCount > 0, PERCENTILEX.INC(InvoiceTotals, [InvoiceTotal], 0.95))
+    VAR HighValueCount = IF(EligibleCount > 0, COUNTROWS(FILTER(InvoiceTotals, [InvoiceTotal] > Threshold)), 0)
+    VAR StatusDistribution =
+        SUMMARIZE(
+            FilteredInvoices,
+            'Fact - AR Invoice'[Transaction Status],
+            "TransactionCount", DISTINCTCOUNT('Fact - AR Invoice'[Customer Transaction ID])
+        )
+    VAR CompletionDistribution =
+        SUMMARIZE(
+            FilteredInvoices,
+            'Fact - AR Invoice'[Complete Flag],
+            "TransactionCount", DISTINCTCOUNT('Fact - AR Invoice'[Customer Transaction ID])
+        )
+EVALUATE
+    UNION(
+        ROW(
+            "Section", "High value",
+            "Code", "Above P95",
+            "Transactions", HighValueCount,
+            "Threshold", Threshold,
+            "EligibleInvoices", EligibleCount
+        ),
+        SELECTCOLUMNS(
+            StatusDistribution,
+            "Section", "Transaction status",
+            "Code", COALESCE('Fact - AR Invoice'[Transaction Status], "(blank)"),
+            "Transactions", [TransactionCount],
+            "Threshold", BLANK(),
+            "EligibleInvoices", BLANK()
+        ),
+        SELECTCOLUMNS(
+            CompletionDistribution,
+            "Section", "Complete flag",
+            "Code", COALESCE('Fact - AR Invoice'[Complete Flag], "(blank)"),
+            "Transactions", [TransactionCount],
+            "Threshold", BLANK(),
+            "EligibleInvoices", BLANK()
+        )
+    )
+ORDER BY [Section], [Transactions] DESC, [Code]

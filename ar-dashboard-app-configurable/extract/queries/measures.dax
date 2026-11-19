@@ -1,0 +1,7 @@
+// Verified live against the real diezfinance model (2026-11-16). Not filtering IsHidden here
+// either, for the same reason as columns.dax — a hidden measure is still queryable.
+EVALUATE
+    SELECTCOLUMNS(
+        INFO.VIEW.MEASURES(),
+        "Table", [Table], "Measure", [Name], "Expression", [Expression], "DataType", [DataType], "IsHidden", [IsHidden]
+    )

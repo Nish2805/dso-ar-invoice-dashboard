@@ -1,0 +1,1 @@
+{ "query": "EVALUATE SELECTCOLUMNS(FILTER(INFO.VIEW.MEASURES(), NOT [IsHidden]), \"Table\", [Table], \"Measure\", [Name], \"Expression\", [Expression], \"DataType\", [DataType])" }

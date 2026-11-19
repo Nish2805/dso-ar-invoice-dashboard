@@ -1,0 +1,10 @@
+EVALUATE
+    FILTER(
+        SUMMARIZECOLUMNS(
+            'Dim - Business Unit'[Business Unit ID],
+            'Dim - Business Unit'[Business Name],
+            "InvoiceCount", CALCULATE(COUNTROWS('Fact - AR Invoice'))
+        ),
+        [InvoiceCount] > 0
+    )
+ORDER BY 'Dim - Business Unit'[Business Name] ASC

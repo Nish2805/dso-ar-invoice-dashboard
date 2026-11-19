@@ -1,0 +1,192 @@
+<title>Semantic Model Migration Checklist</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+  :root{
+    --bg:#f6f8f8; --surface:#ffffff; --border:#dbe3e2; --text:#16302c; --muted:#5b726d;
+    --accent:#0a6b62; --accent-soft:#e3f2ef; --done:#0a6b62; --pending:#c9d2d0;
+    --font-heading:"Fraunces",Georgia,serif; --font-body:"Inter",system-ui,sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#0d1716; --surface:#132321; --border:#24403b; --text:#eaf2f0; --muted:#8ba39d;
+      --accent:#3fcab8; --accent-soft:#163430; --done:#3fcab8; --pending:#2b413c;
+      color-scheme:dark;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#0d1716; --surface:#132321; --border:#24403b; --text:#eaf2f0; --muted:#8ba39d;
+    --accent:#3fcab8; --accent-soft:#163430; --done:#3fcab8; --pending:#2b413c;
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box}
+  body{
+    background:var(--bg); color:var(--text); font-family:var(--font-body);
+    padding-left:max(16px, env(safe-area-inset-left,0px));
+    padding-right:max(16px, env(safe-area-inset-right,0px));
+    padding-block:32px;
+  }
+  .wrap{max-width:860px; margin:0 auto}
+  header{margin-bottom:28px}
+  h1{
+    font-family:var(--font-heading); font-weight:600; font-size:clamp(26px,4vw,34px);
+    margin:0 0 6px; letter-spacing:-0.01em; text-wrap:balance;
+  }
+  .sub{color:var(--muted); font-size:15px; margin:0}
+  .progress-bar{
+    margin-top:18px; height:8px; border-radius:999px; background:var(--pending); overflow:hidden;
+  }
+  .progress-fill{height:100%; background:var(--accent); border-radius:999px}
+  .progress-label{
+    display:flex; justify-content:space-between; font-size:13px; color:var(--muted);
+    margin-top:8px; font-variant-numeric:tabular-nums;
+  }
+  section{
+    background:var(--surface); border:1px solid var(--border); border-radius:14px;
+    padding:20px 22px; margin-bottom:16px;
+  }
+  .section-head{
+    display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin-bottom:4px;
+  }
+  h2{
+    font-family:var(--font-heading); font-size:18px; font-weight:600; margin:0;
+  }
+  .count{font-size:13px; color:var(--muted); font-variant-numeric:tabular-nums; white-space:nowrap}
+  .note{font-size:13px; color:var(--muted); margin:2px 0 14px}
+  ul{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:9px}
+  li{display:flex; align-items:flex-start; gap:10px; font-size:14.5px; line-height:1.45}
+  .box{
+    flex:none; width:18px; height:18px; border-radius:5px; margin-top:2px;
+    border:1.5px solid var(--border); position:relative;
+  }
+  li.done .box{background:var(--done); border-color:var(--done)}
+  li.done .box::after{
+    content:""; position:absolute; left:4px; top:1px; width:5px; height:9px;
+    border:solid var(--surface); border-width:0 2px 2px 0; transform:rotate(45deg);
+  }
+  li.done span{color:var(--text)}
+  li:not(.done) span{color:var(--muted)}
+  li.pending-flag span::after{
+    content:" — pending your confirmation"; font-style:italic; opacity:0.8;
+  }
+  footer{text-align:center; color:var(--muted); font-size:12.5px; margin-top:24px}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=Inter:wght@400;500;600&display=swap" crossorigin="anonymous">
+
+<div class="wrap">
+  <header>
+    <h1>Semantic Model Migration</h1>
+    <p class="sub">AR Invoice Analysis — Dubai Silicon Oasis · Phase 7, branch <code>semantic-model-migration</code></p>
+    <div class="progress-bar"><div class="progress-fill" id="fill"></div></div>
+    <div class="progress-label"><span id="count-label"></span><span id="pct-label"></span></div>
+  </header>
+
+  <section data-section>
+    <div class="section-head"><h2>Setup &amp; Foundation</h2><span class="count"></span></div>
+    <ul>
+      <li class="done"><div class="box"></div><span>Create <code>semantic-model-migration</code> branch</span></li>
+      <li class="done"><div class="box"></div><span>Confirm DIEZ-Finance semantic model identity (workspace + item IDs)</span></li>
+      <li class="done"><div class="box"></div><span>Scaffold new project <code>ar-dashboard-app-semantic</code> (Data App template)</span></li>
+      <li class="done"><div class="box"></div><span>Attach <code>diezfinance</code> semantic model connector</span></li>
+      <li class="done"><div class="box"></div><span>Resolve Fabric item ownership for the new app</span></li>
+      <li class="done"><div class="box"></div><span>Deploy new Fabric App to DIEZ - Under Development workspace</span></li>
+      <li class="pending-flag"><div class="box"></div><span>Move Fabric item into the "Nishant" folder</span></li>
+    </ul>
+  </section>
+
+  <section data-section>
+    <div class="section-head"><h2>Schema Discovery</h2><span class="count"></span></div>
+    <ul>
+      <li class="done"><div class="box"></div><span>Fact - AR Invoice — columns, measures, relationships</span></li>
+      <li class="done"><div class="box"></div><span>Fact - AR Receipt — columns, measures, relationships</span></li>
+      <li class="done"><div class="box"></div><span>Fact - AR Payment Schedule — columns (no relationships in model)</span></li>
+      <li class="done"><div class="box"></div><span>All 5 dimension tables (Customer, Business Unit, AR Invoice Source, Record Type, Receipt Method, Dates)</span></li>
+      <li class="done"><div class="box"></div><span>All 15 shipped measures catalogued</span></li>
+    </ul>
+  </section>
+
+  <section data-section>
+    <div class="section-head"><h2>Step 0 — KPI Row Decision Gate</h2><span class="count"></span></div>
+    <ul>
+      <li class="done"><div class="box"></div><span>Author KPI DAX (total, count, avg, largest, smallest, credit memos, YoY)</span></li>
+      <li class="done"><div class="box"></div><span>Decide invoice-count definition (shipped measure, 377,574)</span></li>
+      <li class="done"><div class="box"></div><span>Fix CALCULATE / filtered-table context bug</span></li>
+      <li class="done"><div class="box"></div><span>Optimize YoY via Dim - Dates relationship (drop per-row YEAR() scan)</span></li>
+      <li class="done"><div class="box"></div><span>Reuse per-invoice table to cut redundant fact-table scans</span></li>
+      <li class="done"><div class="box"></div><span>Build <code>Kpis.tsx</code> (loading / error / empty states)</span></li>
+      <li class="done"><div class="box"></div><span>Validate against known live-dashboard numbers</span></li>
+      <li class="done"><div class="box"></div><span>Deploy and confirm numbers render correctly</span></li>
+      <li class="pending-flag"><div class="box"></div><span>Confirm final latency is acceptable</span></li>
+    </ul>
+  </section>
+
+  <section data-section>
+    <div class="section-head"><h2>Baseline Dashboard Rebuild</h2><span class="count"></span></div>
+    <p class="note">Fresh DIEZ-branded design — not a port of the Lakehouse dashboard's layout.</p>
+    <ul>
+      <li><div class="box"></div><span>Decide DIEZ color theme / visual direction</span></li>
+      <li><div class="box"></div><span>Top Customers chart</span></li>
+      <li><div class="box"></div><span>Customer Concentration (top 10 vs. rest)</span></li>
+      <li><div class="box"></div><span>Invoice Economics (median, invoices/customer, amount/customer)</span></li>
+      <li><div class="box"></div><span>Invoice Exceptions (outliers, credit memo total)</span></li>
+      <li><div class="box"></div><span>Monthly Trend (current vs. prior year)</span></li>
+      <li><div class="box"></div><span>Key Insights panel</span></li>
+      <li><div class="box"></div><span>Recent Invoices preview</span></li>
+      <li><div class="box"></div><span>Invoice Type Contribution</span></li>
+      <li><div class="box"></div><span>Invoice Source Analysis</span></li>
+      <li><div class="box"></div><span>Invoice Details table (DataGrid)</span></li>
+      <li><div class="box"></div><span>CSV export</span></li>
+      <li><div class="box"></div><span>Filter bar (Entity, Invoice Type, Trx Class, Year, Month)</span></li>
+      <li><div class="box"></div><span>Cross-filtering (chart click → filter)</span></li>
+      <li><div class="box"></div><span>Full regression pass against known live numbers</span></li>
+    </ul>
+  </section>
+
+  <section data-section>
+    <div class="section-head"><h2>LLM Conversational Panel</h2><span class="count"></span></div>
+    <ul>
+      <li class="done"><div class="box"></div><span>Draft system prompt (schema, DAX rules, output contract, chart guidance)</span></li>
+      <li><div class="box"></div><span>Get Azure AI Foundry Claude Sonnet deployment approved</span></li>
+      <li><div class="box"></div><span>Scaffold Rayfin Functions</span></li>
+      <li><div class="box"></div><span>Build <code>askChart</code> Function (Foundry call → {dax, vegaLiteSpec, title})</span></li>
+      <li><div class="box"></div><span>Build <code>AskChart.tsx</code> panel</span></li>
+      <li><div class="box"></div><span>Test 3–4 real questions + 1 deliberately bad question</span></li>
+      <li><div class="box"></div><span>Add query audit logging</span></li>
+    </ul>
+  </section>
+
+  <section data-section>
+    <div class="section-head"><h2>Decommission Decision</h2><span class="count"></span></div>
+    <ul>
+      <li><div class="box"></div><span>Side-by-side comparison vs. the live <code>ar-dashboard-app</code></span></li>
+      <li><div class="box"></div><span>Decide: keep both apps, or retire the Lakehouse one</span></li>
+      <li><div class="box"></div><span>If retiring: remove old Functions / connector from <code>ar-dashboard-app</code></span></li>
+    </ul>
+  </section>
+
+  <section data-section>
+    <div class="section-head"><h2>Process &amp; Governance</h2><span class="count"></span></div>
+    <ul>
+      <li><div class="box"></div><span>CI/CD pipeline for deploys (optional)</span></li>
+      <li><div class="box"></div><span>Formalize the Foundry resource approval process</span></li>
+    </ul>
+  </section>
+
+  <footer>Last updated 2026-10-29 · reflects conversation state, not live task tracking</footer>
+</div>
+
+<script>
+  (function(){
+    var sections = document.querySelectorAll('[data-section]');
+    var totalAll = 0, doneAll = 0;
+    sections.forEach(function(sec){
+      var items = sec.querySelectorAll('li');
+      var done = sec.querySelectorAll('li.done').length;
+      sec.querySelector('.count').textContent = done + ' / ' + items.length;
+      totalAll += items.length; doneAll += done;
+    });
+    var pct = Math.round((doneAll/totalAll)*100);
+    document.getElementById('fill').style.width = pct + '%';
+    document.getElementById('count-label').textContent = doneAll + ' of ' + totalAll + ' activities complete';
+    document.getElementById('pct-label').textContent = pct + '%';
+  })();
+</script>

@@ -1,0 +1,11 @@
+EVALUATE
+    SUMMARIZECOLUMNS(
+        'Dim - Dates'[Start_of_Month],
+        CALCULATETABLE(
+            'Fact - AR Invoice'
+            /*FILTERS*/
+        ),
+        "InvoiceCount", 'Fact - AR Invoice'[# AR Invoices]
+    )
+ORDER BY
+    'Dim - Dates'[Start_of_Month] ASC

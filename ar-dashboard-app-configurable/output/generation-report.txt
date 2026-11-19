@@ -1,0 +1,1 @@
+FIXED: [monthly-invoice-amount] passed after 2 attempts (GPT corrected its own earlier output)

@@ -1,0 +1,10 @@
+EVALUATE
+    FILTER(
+        SUMMARIZECOLUMNS(
+            'Dim - Record Type'[Customer Transaction Type Sequence ID],
+            'Dim - Record Type'[Name],
+            "InvoiceCount", CALCULATE(COUNTROWS('Fact - AR Invoice'))
+        ),
+        [InvoiceCount] > 0 && NOT ISBLANK('Dim - Record Type'[Name])
+    )
+ORDER BY 'Dim - Record Type'[Name] ASC

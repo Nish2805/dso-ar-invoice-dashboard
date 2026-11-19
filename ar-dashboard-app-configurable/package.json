@@ -1,0 +1,22 @@
+{
+  "name": "ar-dashboard-app-configurable",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Generates a Fabric App dashboard (DAX queries + React visuals) from any Fabric semantic model, using GPT for planning and code generation.",
+  "scripts": {
+    "extract": "tsx extract/extract-schema.ts",
+    "generate": "tsx generate.ts",
+    "build-dashboard": "npm run extract && npm run generate",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "openai": "^4.68.4"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}

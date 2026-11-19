@@ -1,0 +1,37 @@
+DEFINE
+    VAR _Filtered =
+        CALCULATETABLE(
+            'Fact - AR Invoice'
+            /*FILTERS*/
+        )
+    VAR _SelectedYear = /*SELECTED_YEAR*/
+    VAR _YearTotals =
+        SUMMARIZECOLUMNS(
+            'Dim - Dates'[Year],
+            _Filtered,
+            "YearCount", [# AR Invoices]
+        )
+    VAR _TopTwoYears = TOPN(2, _YearTotals, [Year], DESC)
+    VAR _AutoCurrYear = MAXX(_TopTwoYears, [Year])
+    VAR _CurrYear = IF(NOT ISBLANK(_SelectedYear), _SelectedYear, _AutoCurrYear)
+    VAR _PrevYear = _CurrYear - 1
+    VAR _Monthly =
+        SUMMARIZECOLUMNS(
+            'Dim - Dates'[Year],
+            'Dim - Dates'[Month],
+            'Dim - Dates'[Month_Name_Short],
+            _Filtered,
+            "MonthCount", [# AR Invoices]
+        )
+    VAR _Result =
+        FILTER(
+            _Monthly,
+            [Year] = _CurrYear || [Year] = _PrevYear
+        )
+
+EVALUATE
+    ADDCOLUMNS(
+        _Result,
+        "series", IF([Year] = _CurrYear, "Current Year", "Prior Year")
+    )
+ORDER BY [Year] ASC, [Month] ASC

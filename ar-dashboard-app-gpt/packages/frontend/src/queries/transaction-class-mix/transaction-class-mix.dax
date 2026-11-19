@@ -1,0 +1,10 @@
+EVALUATE
+    SUMMARIZECOLUMNS(
+        'Fact - AR Invoice'[Transaction Class],
+        CALCULATETABLE(
+            'Fact - AR Invoice'
+            /*FILTERS*/
+        ),
+        "Transactions", 'Fact - AR Invoice'[# AR Invoices]
+    )
+ORDER BY [Transactions] DESC

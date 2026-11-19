@@ -1,0 +1,25 @@
+DEFINE
+    VAR _Filtered =
+        CALCULATETABLE(
+            'Fact - AR Invoice'
+            /*FILTERS*/
+        )
+    VAR _PerInvoice =
+        SUMMARIZECOLUMNS(
+            'Fact - AR Invoice'[Transaction Number],
+            _Filtered,
+            "InvoiceTotal", SUM('Fact - AR Invoice'[Line_ExtendedAmount])
+        )
+    VAR _Positive = FILTER(_PerInvoice, [InvoiceTotal] > 0)
+    VAR _HighThreshold = PERCENTILEX.INC(_Positive, [InvoiceTotal], 0.99)
+    VAR _LowThreshold = PERCENTILEX.INC(_Positive, [InvoiceTotal], 0.01)
+    VAR _HighCount = COUNTROWS(FILTER(_Positive, [InvoiceTotal] > _HighThreshold))
+    VAR _LowCount = COUNTROWS(FILTER(_Positive, [InvoiceTotal] < _LowThreshold))
+
+EVALUATE
+    ROW(
+        "high_value_count", _HighCount,
+        "high_value_threshold", _HighThreshold,
+        "low_value_count", _LowCount,
+        "low_value_threshold", _LowThreshold
+    )

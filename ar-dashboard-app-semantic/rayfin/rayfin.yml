@@ -1,0 +1,35 @@
+id: ar-dashboard-app-semantic
+name: ar-dashboard-app-semantic
+version: 1.0.0
+services:
+  auth:
+    enabled: true
+    fabric:
+      enabled: true
+    allowedRedirectUris:
+      - http://localhost:5173
+      - http://127.0.0.1:5173
+      - https://high-gale-0f23c56735-uaenorth.webapp.fabricapps.net
+  data:
+    enabled: false
+  storage:
+    enabled: false
+  staticHosting:
+    enabled: true
+    folder: dist
+    buildCommand: npm run build:fabric
+    indexDocument: index.html
+    assetAccess: protected
+  functions:
+    enabled: false
+connectors:
+  - name: diezfinance
+    type: fabric-semanticmodel
+    config:
+      workspaceId: 71c16445-7df6-4bd2-97da-346e84ffe046
+      itemId: 6e409e3d-db68-4f29-8210-9d978222339a
+    auth:
+      type: delegated
+    version: "1"
+    operations:
+      - name: executeQuery

@@ -1,0 +1,5 @@
+EVALUATE
+    SELECTCOLUMNS(
+        INFO.VIEW.RELATIONSHIPS(),
+        "FromTable", [FromTable], "FromColumn", [FromColumn], "ToTable", [ToTable], "ToColumn", [ToColumn]
+    )

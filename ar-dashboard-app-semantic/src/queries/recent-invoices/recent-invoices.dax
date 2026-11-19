@@ -1,0 +1,25 @@
+DEFINE
+    VAR _Filtered =
+        CALCULATETABLE(
+            'Fact - AR Invoice'
+            /*FILTERS*/
+        )
+    VAR _PerInvoice =
+        SUMMARIZECOLUMNS(
+            'Fact - AR Invoice'[Transaction Number],
+            'Fact - AR Invoice'[Transaction Date],
+            'Fact - AR Invoice'[Transaction Class],
+            'Dim - Customer'[Account Number],
+            'Dim - Customer'[PartyName],
+            _Filtered,
+            "Amount", SUM('Fact - AR Invoice'[Line_ExtendedAmount])
+        )
+
+EVALUATE
+    TOPN(
+        5,
+        _PerInvoice,
+        [Transaction Date], DESC,
+        [Transaction Number], DESC
+    )
+ORDER BY [Transaction Date] DESC, [Transaction Number] DESC

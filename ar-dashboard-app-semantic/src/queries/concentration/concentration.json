@@ -1,0 +1,23 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": "container",
+  "height": "container",
+  "mark": { "type": "arc", "innerRadius": 60, "stroke": "#ffffff", "strokeWidth": 2 },
+  "encoding": {
+    "theta": { "field": "amount", "type": "quantitative" },
+    "color": {
+      "field": "segment",
+      "type": "nominal",
+      "title": null,
+      "scale": { "domain": ["Top 10 Customers", "Rest"], "range": ["#00c7b8", "#c7d2d0"] },
+      "legend": { "orient": "bottom" }
+    },
+    "tooltip": [
+      { "field": "segment", "title": "Segment" },
+      { "field": "amount", "title": "Amount", "format": ",.0f" }
+    ]
+  },
+  "config": {
+    "view": { "stroke": "transparent" }
+  }
+}

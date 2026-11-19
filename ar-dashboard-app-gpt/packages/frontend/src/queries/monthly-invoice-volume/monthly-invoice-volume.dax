@@ -1,0 +1,19 @@
+DEFINE
+    VAR LatestInvoiceDate =
+        CALCULATE(
+            MAX('Fact - AR Invoice'[Transaction Date]),
+            REMOVEFILTERS()
+        )
+    VAR LatestInvoiceMonth =
+        DATE(YEAR(LatestInvoiceDate), MONTH(LatestInvoiceDate), 1)
+EVALUATE
+    SUMMARIZECOLUMNS(
+        'Dim - Dates'[Start_of_Month],
+        CALCULATETABLE(
+            'Fact - AR Invoice'
+            /*FILTERS*/
+            /*WINDOW*/
+        ),
+        "InvoiceCount", 'Fact - AR Invoice'[# AR Invoices]
+    )
+ORDER BY 'Dim - Dates'[Start_of_Month] ASC
