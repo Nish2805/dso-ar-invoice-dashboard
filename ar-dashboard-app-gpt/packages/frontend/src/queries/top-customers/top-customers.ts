@@ -6,8 +6,8 @@ import baseQuery from "./top-customers.dax?raw";
 const connection = "diezfinance";
 
 export const columnMetadata: ColumnMetadataMap = {
-  "Dim - Customer[PartyName]": { name: "customerName", displayName: "Customer" },
-  "[InvoiceAmount]": { name: "invoiceAmount", displayName: "Invoice amount (AED)", format: "#,0.00" },
+  "Dim - Customer[PartyName]": { name: "customer", displayName: "Customer" },
+  "[InvoiceAmount]": { name: "invoiceAmount", displayName: "Invoice Amount (AED)", format: "#,0.00" },
 };
 
 export function topCustomers(filters: DashboardFilters | undefined, filterDefs: readonly FilterDef[]) {

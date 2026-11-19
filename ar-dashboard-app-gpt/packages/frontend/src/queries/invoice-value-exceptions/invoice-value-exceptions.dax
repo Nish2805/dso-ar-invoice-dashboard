@@ -1,25 +1,23 @@
-DEFINE
-    VAR InvoicePopulation =
-        SUMMARIZECOLUMNS(
-            'Fact - AR Invoice'[Customer Transaction ID],
-            CALCULATETABLE(
-                'Fact - AR Invoice'
-                /*FILTERS*/,
-                KEEPFILTERS('Fact - AR Invoice'[Transaction Class] = "INV"),
-                KEEPFILTERS(NOT ISBLANK('Fact - AR Invoice'[Line_ExtendedAmount]))
-            ),
-            "InvoiceValue", 'Fact - AR Invoice'[AR Invoice Amount]
-        )
-    VAR PopulatedInvoices =
-        FILTER(InvoicePopulation, NOT ISBLANK([InvoiceValue]))
-    VAR Threshold =
-        PERCENTILEX.INC(PopulatedInvoices, [InvoiceValue], 0.95)
-    VAR Exceptions =
-        FILTER(PopulatedInvoices, [InvoiceValue] > Threshold)
 EVALUATE
+VAR InvoiceValues =
+    SUMMARIZECOLUMNS(
+        'Fact - AR Invoice'[Customer Transaction ID],
+        CALCULATETABLE(
+            'Fact - AR Invoice'
+            /*FILTERS*/,
+            KEEPFILTERS('Fact - AR Invoice'[Transaction Class] = "INV"),
+            KEEPFILTERS(FILTER('Fact - AR Invoice', NOT ISBLANK('Fact - AR Invoice'[Line_ExtendedAmount])))
+        ),
+        "InvoiceValue", 'Fact - AR Invoice'[AR Invoice Amount]
+    )
+VAR PopulatedInvoices = FILTER(InvoiceValues, NOT ISBLANK([InvoiceValue]))
+VAR InvoiceCount = COUNTROWS(PopulatedInvoices)
+VAR Threshold = IF(InvoiceCount > 0, PERCENTILEX.INC(PopulatedInvoices, [InvoiceValue], 0.99))
+VAR Exceptions = FILTER(PopulatedInvoices, [InvoiceValue] > Threshold)
+RETURN
     ROW(
         "ExceptionCount", COUNTROWS(Exceptions) + 0,
-        "ExceptionValue", COALESCE(SUMX(Exceptions, [InvoiceValue]), 0),
+        "ExceptionValue", SUMX(Exceptions, [InvoiceValue]) + 0,
         "Threshold", Threshold,
-        "PopulationCount", COUNTROWS(PopulatedInvoices) + 0
+        "InvoiceCount", InvoiceCount + 0
     )

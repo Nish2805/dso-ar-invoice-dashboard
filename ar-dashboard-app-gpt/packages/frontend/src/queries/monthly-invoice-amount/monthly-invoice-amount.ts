@@ -7,60 +7,53 @@ import baseQuery from "./monthly-invoice-amount.dax?raw";
 const connection = "diezfinance";
 
 export const columnMetadata: ColumnMetadataMap = {
-  "Dim - Dates[Start_of_Month]": { name: "month", displayName: "Invoice month", format: "MMM yyyy" },
-  "[InvoiceAmount]": { name: "invoiceAmount", displayName: "Invoice amount (AED)", format: "#,0.00" },
+  "Dim - Dates[Start_of_Month]": { name: "invoiceMonth", displayName: "Invoice Month", format: "MMM yyyy" },
+  "[InvoiceAmount]": { name: "invoiceAmount", displayName: "Invoice Amount (AED)", format: "#,0.00" },
 };
 
 export function monthlyInvoiceAmount(filters: DashboardFilters | undefined, filterDefs: readonly FilterDef[], windowMonths: number) {
   const conditions = buildFilterConditions(filters, filterDefs);
-  const months = Math.max(1, Math.trunc(windowMonths));
-  const windowCondition = `, FILTER(
-    'Dim - Dates',
-    VAR LatestInvoiceDate = CALCULATE(MAX('Fact - AR Invoice'[Transaction Date]), REMOVEFILTERS())
-    RETURN NOT ISBLANK(LatestInvoiceDate)
-      && 'Dim - Dates'[Date] >= EOMONTH(LatestInvoiceDate, -${months}) + 1
-      && 'Dim - Dates'[Date] <= EOMONTH(LatestInvoiceDate, 0)
-  )`;
+  const latestTransaction = applyFilterConditions(
+    "CALCULATE(MAX('Fact - AR Invoice'[Transaction Date]), CALCULATETABLE('Fact - AR Invoice' /*FILTERS*/))",
+    conditions,
+  );
+  const periods = Math.max(1, Math.floor(windowMonths));
+  const windowCondition = `, FILTER('Dim - Dates', VAR LatestTransaction = ${latestTransaction} RETURN NOT ISBLANK(LatestTransaction) && 'Dim - Dates'[Date] >= EDATE(DATE(YEAR(LatestTransaction), MONTH(LatestTransaction), 1), ${1 - periods}) && 'Dim - Dates'[Date] <= EOMONTH(LatestTransaction, 0))`;
   const query = applyFilterConditions(baseQuery, conditions).replace("/*WINDOW*/", windowCondition);
   return { connection, query, columnMetadata };
 }
 
 export const vegaLiteSpec: VisualizationSpec = {
-  height: 290,
   mark: {
     type: "area",
+    line: { color: "#0891b2", strokeWidth: 2.5 },
+    point: { filled: true, fill: "#0891b2", size: 48, stroke: "#ffffff", strokeWidth: 1.5 },
     color: {
       gradient: "linear",
       x1: 0, y1: 0, x2: 0, y2: 1,
       stops: [
-        { offset: 0, color: "rgba(37,99,235,0.48)" },
-        { offset: 1, color: "rgba(56,189,248,0.03)" },
+        { offset: 0, color: "#0891b255" },
+        { offset: 1, color: "#0891b204" },
       ],
     },
-    line: { color: "#2563eb", strokeWidth: 3 },
-    point: { filled: true, fill: "#38bdf8", stroke: "#2563eb", strokeWidth: 2, size: 48 },
   },
   encoding: {
     x: {
-      field: "month",
+      field: "invoiceMonth",
       type: "temporal",
       title: "Invoice month",
-      axis: { format: "%b %Y", labelAngle: -30, tickCount: 12, grid: false, labelPadding: 10, titlePadding: 16 },
+      axis: { format: "%b %y", labelAngle: 0, tickCount: 6, grid: false, labelPadding: 10, titlePadding: 14 },
     },
     y: {
       field: "invoiceAmount",
       type: "quantitative",
       title: "Invoice amount · AED",
       scale: { zero: true, nice: true },
-      axis: { format: "~s", tickCount: 5, grid: true, gridOpacity: 0.12, domain: false, labelPadding: 8, titlePadding: 14 },
+      axis: { format: "~s", tickCount: 5, grid: true, gridOpacity: 0.12, domain: false, ticks: false, labelPadding: 8, titlePadding: 14 },
     },
     tooltip: [
-      { field: "month", type: "temporal", title: "Invoice month", format: "%B %Y" },
-      { field: "invoiceAmount", type: "quantitative", title: "Invoice amount (AED)", format: ",.2f" },
+      { field: "invoiceMonth", type: "temporal", title: "Invoice month", format: "%B %Y" },
+      { field: "invoiceAmount", type: "quantitative", title: "Amount (AED)", format: ",.2f" },
     ],
-  },
-  config: {
-    view: { stroke: null },
-    axis: { labelFontSize: 11, titleFontSize: 11, titleFontWeight: 500, tickSize: 0 },
   },
 };

@@ -6,10 +6,10 @@ import baseQuery from "./invoice-kpis.dax?raw";
 const connection = "diezfinance";
 
 export const columnMetadata: ColumnMetadataMap = {
-  "[InvoiceAmount]": { name: "invoiceAmount", displayName: "Invoice Amount (AED)", format: "#,0.00" },
-  "[InvoiceCount]": { name: "invoiceCount", displayName: "Invoices", format: "#,0" },
-  "[AverageInvoiceValue]": { name: "averageInvoiceValue", displayName: "Average Invoice Value (AED)", format: "#,0.00" },
-  "[RevenueAmount]": { name: "revenueAmount", displayName: "Line Revenue (AED)", format: "#,0.00" }
+  "[InvoiceAmount]": { name: "invoiceAmount", displayName: "AR Invoice Amount", format: '"AED "#,0.00' },
+  "[InvoiceCount]": { name: "invoiceCount", displayName: "AR Invoices", format: "#,0" },
+  "[AverageInvoiceValue]": { name: "averageInvoiceValue", displayName: "Average Invoice Value", format: '"AED "#,0.00' },
+  "[RevenueAmount]": { name: "revenueAmount", displayName: "Line Revenue", format: '"AED "#,0.00' }
 };
 
 export function invoiceKpis(filters: DashboardFilters | undefined, filterDefs: readonly FilterDef[]) {

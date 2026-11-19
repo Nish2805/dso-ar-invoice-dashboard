@@ -7,21 +7,18 @@ SELECTCOLUMNS(
             /*FILTERS*/
         ),
         'Fact - AR Invoice'[Transaction Date], DESC,
-        'Fact - AR Invoice'[Line Customer Transaction Line ID], DESC
+        'Fact - AR Invoice'[Line Customer Transaction Line ID], ASC
     ),
     "InvoiceNumber", 'Fact - AR Invoice'[Transaction Number],
     "TransactionId", 'Fact - AR Invoice'[Customer Transaction ID],
     "InvoiceDate", 'Fact - AR Invoice'[Transaction Date],
     "CustomerId", 'Fact - AR Invoice'[Bill To Customer ID],
-    "CustomerName", RELATED('Dim - Customer'[PartyName]),
-    "SourceId", 'Fact - AR Invoice'[Batch Source Seq ID],
-    "SourceName", RELATED('Dim - AR Invoice Source'[Name]),
     "TransactionClass", 'Fact - AR Invoice'[Transaction Class],
     "TransactionStatus", 'Fact - AR Invoice'[Transaction Status],
     "CompleteFlag", 'Fact - AR Invoice'[Complete Flag],
     "LineId", 'Fact - AR Invoice'[Line Customer Transaction Line ID],
     "Description", 'Fact - AR Invoice'[Line Description],
-    "LineAmount", 'Fact - AR Invoice'[Line_ExtendedAmount],
+    "ExtendedAmount", 'Fact - AR Invoice'[Line_ExtendedAmount],
     "RevenueAmount", 'Fact - AR Invoice'[Line Revenue Amount]
 )
-ORDER BY [InvoiceDate] DESC, [LineId] DESC
+ORDER BY [InvoiceDate] DESC, [LineId] ASC
