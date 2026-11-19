@@ -53,7 +53,7 @@ export function InvoiceKpis({ filters }: { filters?: DashboardFilters }) {
           const blank = value === null || !Number.isFinite(value);
           const Icon = metric.icon;
           return (
-            <motion.div key={metric.label} initial={{ opacity: 0, y: 5 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.22, delay: index * 0.04 }} className="relative overflow-hidden rounded-xl border border-blue-200 bg-white p-4 shadow-sm">
+            <motion.div key={metric.label} initial={{ opacity: 0, y: 5 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.22, delay: index * 0.04 }} className={`relative overflow-hidden rounded-xl border border-border bg-gradient-to-br ${metric.accent} to-transparent p-4 shadow-sm`}>
               <div className="flex items-center gap-2.5">
                 <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${metric.color}`}><Icon className="h-4 w-4" aria-hidden="true" /></span>
                 <h3 className="text-xs font-medium text-muted-foreground">{metric.label}</h3>
@@ -71,7 +71,7 @@ export function InvoiceKpis({ filters }: { filters?: DashboardFilters }) {
   }
 
   return (
-    <section className="rounded-2xl border border-blue-300/70 bg-gradient-to-br from-card to-blue-600/14 p-4 shadow-container-2" aria-label="AR Invoice Overview">
+    <section className="rounded-2xl border border-blue-300/70 bg-gradient-to-br from-blue-50 to-indigo-100 p-4 shadow-container-2" aria-label="AR Invoice Overview">
       <header className="mb-3 flex items-center gap-2.5">
         <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand/10"><ReceiptText className="h-4 w-4 text-muted-foreground" aria-hidden="true" /></span>
         <div><h2 className="text-visual-title font-visual-title font-bold">AR Invoice Overview</h2><p className="text-xs text-muted-foreground">Invoice volume and value · current selection</p></div>
