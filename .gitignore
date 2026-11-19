@@ -5,3 +5,7 @@ backend/data/
 # OS
 .DS_Store
 Thumbs.db
+
+# Word temp/lock files
+~$*
+~WRL*.tmp
