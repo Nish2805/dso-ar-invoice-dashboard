@@ -41,7 +41,7 @@ function App() {
                         type="button"
                         onClick={handleDownloadPdf}
                         disabled={isDownloading}
-                        className="print-hide rounded-lg bg-white px-4 py-2 text-sm font-semibold text-blue-900 shadow-lg shadow-black/10 transition hover:bg-blue-50 disabled:opacity-60"
+                        className="print-hide rounded-md bg-white px-2.5 py-1 text-xs font-semibold text-blue-900 shadow-md shadow-black/10 transition hover:bg-blue-50 disabled:opacity-60"
                     >
                         {isDownloading ? "Preparing…" : "Download PDF Report"}
                     </button>
