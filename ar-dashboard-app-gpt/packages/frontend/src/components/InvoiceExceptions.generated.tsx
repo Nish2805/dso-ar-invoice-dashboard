@@ -69,7 +69,6 @@ export function InvoiceExceptions({ filters }: { filters?: DashboardFilters }) {
           <div className="flex flex-wrap gap-2">{entries.length ? entries.map(row => <div key={row.code} className="flex min-w-24 items-center justify-between gap-4 rounded-lg border border-border/70 bg-muted/20 px-3 py-2"><span className={`truncate text-xs ${row.code === "(blank)" ? "italic text-muted-foreground" : "font-medium"}`} title={row.code}>{row.code}</span><span className="text-sm font-semibold tabular-nums">{integer.format(row.transactions)}</span></div>) : <p className="text-xs text-muted-foreground">No data for this filter.</p>}</div>
         </div>;
       })}
-      <p className="border-t border-border/60 pt-3 text-[11px] leading-relaxed text-muted-foreground">P95 uses invoice-level extended totals within the current filters; ties at the threshold are excluded. Finalization codes are shown as reported, without interpreting their meanings. A transaction with multiple reported codes may appear in more than one group.</p>
     </div>;
   }
 

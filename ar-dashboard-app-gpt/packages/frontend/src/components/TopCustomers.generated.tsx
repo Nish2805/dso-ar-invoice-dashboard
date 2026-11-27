@@ -15,6 +15,7 @@ export function TopCustomers({ filters, onFilterChange }: {
 }) {
   const config = useMemo(() => topCustomers(filters, filterDefs), [filters]);
   const { data, isLoading, error } = useSemanticModelQuery({ connection: config.connection, query: config.query });
+  const selected = (filters as Record<string, unknown> | undefined)?.["customer-click"];
   let content: ReactNode;
 
   if (isLoading) {
@@ -38,7 +39,8 @@ export function TopCustomers({ filters, onFilterChange }: {
         key={`${row.name}-${index}`}
         type="button"
         disabled={!onFilterChange || row.filterValue === undefined}
-        onClick={() => onFilterChange?.("customer-click", row.filterValue)}
+        onClick={() => onFilterChange?.("customer-click", selected === row.filterValue ? undefined : row.filterValue)}
+        aria-pressed={selected === row.filterValue}
         initial={{ opacity: 0, y: 5 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.2, delay: index * 0.025 }}

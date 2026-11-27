@@ -5,6 +5,11 @@ import { useSemanticModelQuery } from "@/hooks/use-semantic-model-query";
 import type { DashboardFilters } from "@/lib/filters";
 import type { FilterDef } from "@/lib/filter-conditions";
 
+// Dimension tables (e.g. the date calendar) span a wider range than the fact data actually
+// uses, so dropdown options are scoped to rows with at least one related invoice — otherwise
+// Year/Month show a decade of empty values nothing in this dashboard ever has data for.
+const FACT_TABLE = "Fact - AR Invoice";
+
 interface FilterDropdownProps {
     connectorAlias: string;
     def: FilterDef;
@@ -14,7 +19,8 @@ interface FilterDropdownProps {
 
 function FilterDropdown({ connectorAlias, def, value, onChange }: FilterDropdownProps) {
     const query = useMemo(
-        () => `EVALUATE DISTINCT(SELECTCOLUMNS('${def.table}', "Value", '${def.table}'[${def.column}]))`,
+        () =>
+            `EVALUATE DISTINCT(SELECTCOLUMNS(FILTER('${def.table}', COUNTROWS(RELATEDTABLE('${FACT_TABLE}')) > 0), "Value", '${def.table}'[${def.column}]))`,
         [def.table, def.column],
     );
     const { data, isLoading, error } = useSemanticModelQuery({ connection: connectorAlias, query });

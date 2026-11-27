@@ -3,6 +3,7 @@ import { useFilterState } from "./hooks/use-filter-state";
 import { FilterBar } from "./components/FilterBar";
 import { filterDefs } from "./lib/generated-filter-defs";
 import { GeneratedVisuals } from "./components/GeneratedVisuals";
+import { FilterWarmup } from "./components/FilterWarmup";
 import { downloadElementAsPdf } from "./lib/export-pdf";
 import dashboardLogo from "./assets/diez-logo.png";
 
@@ -56,6 +57,7 @@ function App() {
                 onClear={clearFilters}
             />
             <GeneratedVisuals filters={filters} onFilterChange={setFilter} />
+            <FilterWarmup />
             </div>
         </div>
     );
