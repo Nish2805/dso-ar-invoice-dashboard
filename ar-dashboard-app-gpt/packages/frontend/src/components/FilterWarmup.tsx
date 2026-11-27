@@ -2,7 +2,12 @@ import { useEffect } from "react";
 import { executeSemanticModelQuery } from "@/hooks/use-semantic-model-query";
 import { filterDefs } from "@/lib/generated-filter-defs";
 import { invoiceKpis } from "@/queries/invoice-kpis/invoice-kpis";
+import { invoiceAging } from "@/queries/invoice-aging/invoice-aging";
 import type { FilterDef } from "@/lib/filter-conditions";
+
+// Invoice Aging only relates to two filter dimensions (see invoice-aging.ts), so only warm
+// those — a dummy Year/Month filter would just be ignored by that query, wasting a round trip.
+const AGING_FILTER_KEYS = new Set(["business-unit", "customer-click"]);
 
 function dummyValueFor(valueType: FilterDef["valueType"]): string | number {
     if (valueType === "number") return -1;
@@ -24,8 +29,13 @@ export function FilterWarmup() {
         (async () => {
             for (const def of filterDefs) {
                 if (cancelled) return;
-                const { connection, query } = invoiceKpis({ [def.key]: dummyValueFor(def.valueType) }, filterDefs);
+                const dummyFilters = { [def.key]: dummyValueFor(def.valueType) };
+                const { connection, query } = invoiceKpis(dummyFilters, filterDefs);
                 await executeSemanticModelQuery(connection, query).catch(() => {});
+                if (AGING_FILTER_KEYS.has(def.key)) {
+                    const aging = invoiceAging(dummyFilters, filterDefs);
+                    await executeSemanticModelQuery(aging.connection, aging.query).catch(() => {});
+                }
             }
         })();
         return () => {

@@ -7,6 +7,7 @@ import { TopCustomers } from "./TopCustomers.generated";
 import { InvoiceSourceBreakdown } from "./InvoiceSourceBreakdown.generated";
 import { TransactionClassMix } from "./TransactionClassMix.generated";
 import { InvoiceExceptions } from "./InvoiceExceptions.generated";
+import { InvoiceAging } from "./InvoiceAging.generated";
 import { InvoiceDetail } from "./InvoiceDetail.generated";
 
 interface GeneratedVisualsProps {
@@ -24,6 +25,7 @@ export function GeneratedVisuals({ filters, onFilterChange }: GeneratedVisualsPr
             <InvoiceSourceBreakdown filters={filters} onFilterChange={onFilterChange} />
             <TransactionClassMix filters={filters} onFilterChange={onFilterChange} />
             <InvoiceExceptions filters={filters} />
+            <InvoiceAging filters={filters} />
             <div className="lg:col-span-2"><InvoiceDetail filters={filters} /></div>
         </div>
     );

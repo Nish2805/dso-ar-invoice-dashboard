@@ -54,7 +54,7 @@ export function InvoiceDetail({ filters }: { filters?: DashboardFilters }) {
     );
   } else {
     content = (
-      <div className="h-[440px] min-w-0 overflow-hidden">
+      <div className="h-[340px] min-w-0 overflow-hidden">
         <DataGrid
           data={toDataTable(data.table, config.columnMetadata)}
           theme={theme}

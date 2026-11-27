@@ -10,6 +10,12 @@ import type { FilterDef } from "@/lib/filter-conditions";
 // Year/Month show a decade of empty values nothing in this dashboard ever has data for.
 const FACT_TABLE = "Fact - AR Invoice";
 
+// "month" shows calendar-month names (text), which sort alphabetically (April, August,
+// December, ...) unless ordered by the real month number instead — this is the Dim - Dates
+// integer column carrying that order, named here since the generic query below is keyed off it.
+const MONTH_FILTER_KEY = "month";
+const MONTH_SORT_COLUMN = "Month";
+
 interface FilterDropdownProps {
     connectorAlias: string;
     def: FilterDef;
@@ -18,22 +24,30 @@ interface FilterDropdownProps {
 }
 
 function FilterDropdown({ connectorAlias, def, value, onChange }: FilterDropdownProps) {
-    const query = useMemo(
-        () =>
-            `EVALUATE DISTINCT(SELECTCOLUMNS(FILTER('${def.table}', COUNTROWS(RELATEDTABLE('${FACT_TABLE}')) > 0), "Value", '${def.table}'[${def.column}]))`,
-        [def.table, def.column],
-    );
+    const isMonthFilter = def.key === MONTH_FILTER_KEY;
+    const query = useMemo(() => {
+        const scoped = `FILTER('${def.table}', COUNTROWS(RELATEDTABLE('${FACT_TABLE}')) > 0)`;
+        const columns = isMonthFilter
+            ? `"Value", '${def.table}'[${def.column}], "Sort", '${def.table}'[${MONTH_SORT_COLUMN}]`
+            : `"Value", '${def.table}'[${def.column}]`;
+        return `EVALUATE DISTINCT(SELECTCOLUMNS(${scoped}, ${columns}))`;
+    }, [def.table, def.column, isMonthFilter]);
     const { data, isLoading, error } = useSemanticModelQuery({ connection: connectorAlias, query });
     const hasError = Boolean(error) || data?.status === "error";
     // Dimension columns can be Text OR a numeric type (e.g. a Year/Month Integer column) — accept
     // both, not just strings, or every numeric-backed dropdown (Year, Month, ...) renders empty.
     const options =
         data?.status === "success"
-            ? data.table.rows
-                  .map((row) => row[0])
-                  .filter((v): v is string | number => (typeof v === "string" && v.length > 0) || typeof v === "number")
-                  .map((v) => String(v))
-                  .sort()
+            ? isMonthFilter
+                ? data.table.rows
+                      .filter((row): row is [string, number] => typeof row[0] === "string" && row[0].length > 0)
+                      .sort((a, b) => Number(a[1]) - Number(b[1]))
+                      .map((row) => row[0])
+                : data.table.rows
+                      .map((row) => row[0])
+                      .filter((v): v is string | number => (typeof v === "string" && v.length > 0) || typeof v === "number")
+                      .map((v) => String(v))
+                      .sort()
             : [];
 
     return (

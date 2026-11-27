@@ -1,0 +1,30 @@
+DEFINE
+    VAR FilteredAging =
+        CALCULATETABLE(
+            'Fact - AR Invoice Aging'
+            /*FILTERS*/
+        )
+    VAR TotalOutstanding = CALCULATE([Outstanding Amount], FilteredAging)
+    VAR TotalCurrent = CALCULATE([Current Amount], FilteredAging)
+    VAR TotalOverdue = CALCULATE([Overdue Amount], FilteredAging)
+    VAR BucketSummary =
+        SUMMARIZE(
+            FilteredAging,
+            'Fact - AR Invoice Aging'[Invoice Aging 7 Bucket],
+            'Fact - AR Invoice Aging'[Invoice Aging 7 Bucket Sort],
+            "OutstandingAmount", [Outstanding Amount]
+        )
+EVALUATE
+    UNION(
+        ROW("Section", "Summary", "Label", "Outstanding Amount", "Amount", TotalOutstanding, "Sort", 0),
+        ROW("Section", "Summary", "Label", "Current", "Amount", TotalCurrent, "Sort", 1),
+        ROW("Section", "Summary", "Label", "Overdue", "Amount", TotalOverdue, "Sort", 2),
+        SELECTCOLUMNS(
+            BucketSummary,
+            "Section", "Bucket",
+            "Label", 'Fact - AR Invoice Aging'[Invoice Aging 7 Bucket],
+            "Amount", [OutstandingAmount],
+            "Sort", 'Fact - AR Invoice Aging'[Invoice Aging 7 Bucket Sort]
+        )
+    )
+ORDER BY [Section], [Sort]

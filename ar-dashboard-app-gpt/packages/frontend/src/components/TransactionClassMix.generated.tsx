@@ -19,7 +19,7 @@ export function TransactionClassMix({ filters, onFilterChange }: {
 
   if (isLoading) {
     content = (
-      <div className="flex h-72 flex-col items-center justify-center gap-3 text-sm text-muted-foreground" role="status">
+      <div className="flex h-56 flex-col items-center justify-center gap-3 text-sm text-muted-foreground" role="status">
         <Loader2 className="h-5 w-5 animate-spin text-indigo-500" />
         Loading transaction mix…
       </div>
@@ -27,7 +27,7 @@ export function TransactionClassMix({ filters, onFilterChange }: {
   } else if (error || data?.status === "error") {
     const message = data?.status === "error" ? data.error.message : "Unable to load the transaction mix. Please try again.";
     content = (
-      <div className="flex h-72 flex-col items-center justify-center gap-3 px-5 text-center text-sm" role="alert">
+      <div className="flex h-56 flex-col items-center justify-center gap-3 px-5 text-center text-sm" role="alert">
         <AlertCircle className="h-6 w-6 text-destructive" />
         <p className="font-medium">Transaction mix unavailable</p>
         <p className="max-w-sm text-muted-foreground">{message}</p>
@@ -35,7 +35,7 @@ export function TransactionClassMix({ filters, onFilterChange }: {
     );
   } else if (!data || data.status !== "success" || data.table.rows.length === 0) {
     content = (
-      <div className="flex h-72 flex-col items-center justify-center gap-2 text-center">
+      <div className="flex h-56 flex-col items-center justify-center gap-2 text-center">
         <ChartPie className="mb-2 h-8 w-8 text-muted-foreground" />
         <p className="text-sm font-medium">No transactions in this selection</p>
         <p className="text-xs text-muted-foreground">Adjust the dashboard filters to explore the mix.</p>
@@ -43,7 +43,7 @@ export function TransactionClassMix({ filters, onFilterChange }: {
     );
   } else {
     content = (
-      <div className="h-72 w-full min-w-0">
+      <div className="h-56 w-full min-w-0">
         <VegaVisual
           data={toDataTable(data.table, config.columnMetadata)}
           spec={vegaLiteSpec}

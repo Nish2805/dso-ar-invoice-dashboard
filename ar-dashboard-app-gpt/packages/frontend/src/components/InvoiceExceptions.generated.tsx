@@ -52,7 +52,7 @@ export function InvoiceExceptions({ filters }: { filters?: DashboardFilters }) {
     content = <div className="space-y-4">
       <div className="relative overflow-hidden rounded-xl border border-amber-500/20 bg-gradient-to-br from-amber-500/10 via-amber-500/5 to-transparent p-4">
         <div className="flex items-start justify-between gap-3">
-          <div><p className="text-xs font-medium text-muted-foreground">High-value INV transactions</p><div className="mt-1 flex items-baseline gap-2"><span className="text-3xl font-bold tracking-tight tabular-nums">{integer.format(high?.transactions ?? 0)}</span><span className="text-xs text-muted-foreground">above the 95th percentile</span></div></div>
+          <div><p className="text-xs font-medium text-muted-foreground">High-value INV transactions</p><div className="mt-1 flex items-baseline gap-2"><span className="text-3xl font-bold tracking-tight tabular-nums">{integer.format(high?.transactions ?? 0)}</span><span className="text-xs text-muted-foreground">unusually high value</span></div></div>
           <span className="rounded-lg bg-amber-500/15 p-2 text-amber-500"><AlertTriangle className="h-5 w-5" /></span>
         </div>
         <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-amber-500/15 pt-2 text-xs text-muted-foreground">

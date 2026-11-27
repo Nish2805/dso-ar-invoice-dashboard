@@ -18,14 +18,14 @@ export function MonthlyInvoiceAmount({ filters, onFilterChange }: {
 
   let content;
   if (isLoading) {
-    content = <div className="flex h-72 flex-col justify-end gap-4 px-5 pb-8 animate-pulse" role="status" aria-label="Loading monthly invoice amounts"><div className="h-32 rounded-xl bg-cyan-500/10" /><div className="h-3 w-2/3 rounded bg-muted" /></div>;
+    content = <div className="flex h-56 flex-col justify-end gap-4 px-5 pb-8 animate-pulse" role="status" aria-label="Loading monthly invoice amounts"><div className="h-20 rounded-xl bg-cyan-500/10" /><div className="h-3 w-2/3 rounded bg-muted" /></div>;
   } else if (error || data?.status === "error") {
     const message = data?.status === "error" ? data.error.message : error instanceof Error ? error.message : "Unable to load invoice amounts.";
-    content = <div className="flex h-72 flex-col items-center justify-center gap-3 px-6 text-center" role="alert"><AlertCircle className="h-7 w-7 text-destructive" /><p className="text-sm font-medium">Invoice amounts unavailable</p><p className="text-xs text-muted-foreground">{message}</p></div>;
+    content = <div className="flex h-56 flex-col items-center justify-center gap-3 px-6 text-center" role="alert"><AlertCircle className="h-7 w-7 text-destructive" /><p className="text-sm font-medium">Invoice amounts unavailable</p><p className="text-xs text-muted-foreground">{message}</p></div>;
   } else if (!data || data.status !== "success" || data.table.rows.length === 0) {
-    content = <div className="flex h-72 flex-col items-center justify-center gap-3 text-center"><CalendarDays className="h-8 w-8 text-muted-foreground" /><p className="text-sm font-medium">No invoices in this selection</p><p className="max-w-xs text-xs text-muted-foreground">Try another month, year, or customer to view invoice activity.</p></div>;
+    content = <div className="flex h-56 flex-col items-center justify-center gap-3 text-center"><CalendarDays className="h-8 w-8 text-muted-foreground" /><p className="text-sm font-medium">No invoices in this selection</p><p className="max-w-xs text-xs text-muted-foreground">Try another month, year, or customer to view invoice activity.</p></div>;
   } else {
-    content = <div className="h-72 w-full min-w-0"><VegaVisual data={toDataTable(data.table, config.columnMetadata)} spec={vegaLiteSpec} theme={theme} onInteraction={(events) => {
+    content = <div className="h-56 w-full min-w-0"><VegaVisual data={toDataTable(data.table, config.columnMetadata)} spec={vegaLiteSpec} theme={theme} onInteraction={(events) => {
       for (const event of events) {
         if (event.action === "select") {
           const predicate = event.selections[0]?.predicates[0];
