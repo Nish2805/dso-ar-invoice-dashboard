@@ -43,7 +43,7 @@ export function TransactionClassMix({ filters, onFilterChange }: {
     );
   } else {
     content = (
-      <div className="h-56 w-full min-w-0">
+      <div className="h-56 w-full min-w-0 overflow-hidden rounded-xl bg-white/70 ring-1 ring-fuchsia-500/15">
         <VegaVisual
           data={toDataTable(data.table, config.columnMetadata)}
           spec={vegaLiteSpec}

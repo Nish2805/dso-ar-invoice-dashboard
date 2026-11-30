@@ -24,19 +24,7 @@ export function monthlyInvoiceAmount(filters: DashboardFilters | undefined, filt
 }
 
 export const vegaLiteSpec: VisualizationSpec = {
-  mark: {
-    type: "area",
-    line: { color: "#0891b2", strokeWidth: 2.5 },
-    point: { filled: true, fill: "#0891b2", size: 48, stroke: "#ffffff", strokeWidth: 1.5 },
-    color: {
-      gradient: "linear",
-      x1: 0, y1: 0, x2: 0, y2: 1,
-      stops: [
-        { offset: 0, color: "#0891b255" },
-        { offset: 1, color: "#0891b204" },
-      ],
-    },
-  },
+  transform: [{ joinaggregate: [{ op: "max", field: "invoiceAmount", as: "peakAmount" }] }],
   encoding: {
     x: {
       field: "invoiceMonth",
@@ -51,9 +39,37 @@ export const vegaLiteSpec: VisualizationSpec = {
       scale: { zero: true, nice: true },
       axis: { format: "~s", tickCount: 5, grid: true, gridOpacity: 0.12, domain: false, ticks: false, labelPadding: 8, titlePadding: 14 },
     },
-    tooltip: [
-      { field: "invoiceMonth", type: "temporal", title: "Invoice month", format: "%B %Y" },
-      { field: "invoiceAmount", type: "quantitative", title: "Amount (AED)", format: ",.2f" },
-    ],
   },
+  layer: [
+    {
+      mark: {
+        type: "area",
+        line: { color: "#0e7490", strokeWidth: 3 },
+        point: { filled: true, fill: "#0e7490", size: 60, stroke: "#ffffff", strokeWidth: 2 },
+        color: {
+          gradient: "linear",
+          x1: 0, y1: 0, x2: 0, y2: 1,
+          stops: [
+            { offset: 0, color: "#06b6d499" },
+            { offset: 0.55, color: "#06b6d430" },
+            { offset: 1, color: "#06b6d406" },
+          ],
+        },
+      },
+      encoding: {
+        tooltip: [
+          { field: "invoiceMonth", type: "temporal", title: "Invoice month", format: "%B %Y" },
+          { field: "invoiceAmount", type: "quantitative", title: "Amount (AED)", format: ",.2f" },
+        ],
+      },
+    },
+    {
+      mark: { type: "text", dy: -14, fontSize: 11, fontWeight: 700 },
+      encoding: {
+        text: { field: "invoiceAmount", type: "quantitative", format: "~s" },
+        color: { value: "#0e7490" },
+        opacity: { condition: { test: "datum.invoiceAmount === datum.peakAmount", value: 1 }, value: 0 },
+      },
+    },
+  ],
 };
