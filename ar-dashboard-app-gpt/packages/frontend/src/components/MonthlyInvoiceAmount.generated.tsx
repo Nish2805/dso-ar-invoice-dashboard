@@ -18,7 +18,7 @@ export function MonthlyInvoiceAmount({ filters, onFilterChange }: {
 
   let content;
   if (isLoading) {
-    content = <div className="flex h-56 flex-col justify-end gap-4 px-5 pb-8 animate-pulse" role="status" aria-label="Loading monthly invoice amounts"><div className="h-20 rounded-xl bg-cyan-500/10" /><div className="h-3 w-2/3 rounded bg-muted" /></div>;
+    content = <div className="flex h-56 flex-col justify-end gap-4 px-5 pb-8 animate-pulse" role="status" aria-label="Loading monthly invoice amounts"><div className="h-20 rounded-xl bg-cyan-500/15" /><div className="h-3 w-2/3 rounded bg-muted" /></div>;
   } else if (error || data?.status === "error") {
     const message = data?.status === "error" ? data.error.message : error instanceof Error ? error.message : "Unable to load invoice amounts.";
     content = <div className="flex h-56 flex-col items-center justify-center gap-3 px-6 text-center" role="alert"><AlertCircle className="h-7 w-7 text-destructive" /><p className="text-sm font-medium">Invoice amounts unavailable</p><p className="text-xs text-muted-foreground">{message}</p></div>;
@@ -42,11 +42,11 @@ export function MonthlyInvoiceAmount({ filters, onFilterChange }: {
     }} /></div>;
   }
 
-  return <motion.section initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25 }} className="relative min-w-0 overflow-hidden rounded-2xl border border-blue-300/70 bg-gradient-to-br from-card to-blue-600/14 shadow-container-2" aria-label="Monthly Invoice Amount">
+  return <motion.section initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25 }} className="relative min-w-0 overflow-hidden rounded-2xl border border-blue-200 bg-gradient-to-br from-card to-blue-600/18 shadow-xl shadow-blue-950/10 transition-shadow duration-300 hover:shadow-2xl" aria-label="Monthly Invoice Amount">
     <div className="absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-cyan-500 via-teal-400 to-transparent" />
     <header className="flex items-start justify-between gap-3 px-5 pt-5 pb-4">
       <div className="flex items-center gap-3">
-        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-cyan-500/10 text-cyan-600"><TrendingUp className="h-5 w-5" /></div>
+        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-cyan-500/15 text-cyan-600"><TrendingUp className="h-5 w-5" /></div>
         <div><h2 className="text-visual-title font-visual-title font-bold">Monthly Invoice Amount</h2><p className="mt-1 text-xs text-muted-foreground">12 months ending at the latest selected invoice</p></div>
       </div>
       <span className="rounded-full border border-cyan-500/20 bg-cyan-500/5 px-2.5 py-1 text-[10px] font-semibold tracking-wider text-cyan-600">AED</span>

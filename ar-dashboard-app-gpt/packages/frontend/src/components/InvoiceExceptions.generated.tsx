@@ -72,10 +72,10 @@ export function InvoiceExceptions({ filters }: { filters?: DashboardFilters }) {
     </div>;
   }
 
-  return <motion.section initial={{ opacity: 0, y: 5 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25 }} className="overflow-hidden rounded-2xl border border-blue-300/70 bg-gradient-to-br from-card to-blue-600/14 shadow-container-2">
+  return <motion.section initial={{ opacity: 0, y: 5 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25 }} className="overflow-hidden rounded-2xl border border-blue-200 bg-gradient-to-br from-card to-blue-600/18 shadow-xl shadow-blue-950/10 transition-shadow duration-300 hover:shadow-2xl">
     <div className="h-1 bg-gradient-to-r from-amber-500/70 via-amber-400/20 to-transparent" />
     <div className="p-5">
-      <header className="mb-4 flex items-center gap-3"><span className="rounded-xl border border-amber-500/20 bg-amber-500/10 p-2 text-amber-500"><AlertTriangle className="h-4 w-4" /></span><div><h2 className="text-visual-title font-visual-title font-bold">High-Value and Finalization Exceptions</h2><p className="mt-0.5 text-xs text-muted-foreground">Invoice-level review · current filter scope</p></div></header>
+      <header className="mb-4 flex items-center gap-3"><span className="rounded-xl border border-amber-500/20 bg-amber-500/15 p-2 text-amber-500"><AlertTriangle className="h-4 w-4" /></span><div><h2 className="text-visual-title font-visual-title font-bold">High-Value and Finalization Exceptions</h2><p className="mt-0.5 text-xs text-muted-foreground">Invoice-level review · current filter scope</p></div></header>
       {content}
     </div>
   </motion.section>;

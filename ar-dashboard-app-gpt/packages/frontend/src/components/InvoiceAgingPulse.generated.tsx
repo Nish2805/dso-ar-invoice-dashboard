@@ -121,10 +121,10 @@ export function InvoiceAgingPulse({ filters }: { filters?: DashboardFilters }) {
   }
 
   return (
-    <motion.section initial={{ opacity: 0, y: 5 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25 }} className="relative flex h-full flex-col overflow-hidden rounded-2xl border border-blue-300/70 bg-gradient-to-br from-card to-blue-600/14 shadow-container-2">
+    <motion.section initial={{ opacity: 0, y: 5 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25 }} className="relative flex h-full flex-col overflow-hidden rounded-2xl border border-blue-200 bg-gradient-to-br from-card to-blue-600/18 shadow-xl shadow-blue-950/10 transition-shadow duration-300 hover:shadow-2xl">
       <div className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-amber-500 via-rose-400 to-transparent" />
       <header className="flex items-start gap-3 border-b border-border/60 px-5 pb-3 pt-4">
-        <span className="rounded-xl bg-amber-500/10 p-2 text-amber-600"><Percent className="h-5 w-5" /></span>
+        <span className="rounded-xl bg-amber-500/15 p-2 text-amber-600"><Percent className="h-5 w-5" /></span>
         <div><h2 className="text-visual-title font-visual-title font-bold">Collection Health</h2><p className="mt-1 text-xs text-muted-foreground">Current vs overdue share</p></div>
       </header>
       <div className="flex flex-1 flex-col px-4 py-2">{content}</div>
