@@ -8,6 +8,7 @@ import { InvoiceSourceBreakdown } from "./InvoiceSourceBreakdown.generated";
 import { TransactionClassMix } from "./TransactionClassMix.generated";
 import { InvoiceExceptions } from "./InvoiceExceptions.generated";
 import { InvoiceAging } from "./InvoiceAging.generated";
+import { InvoiceAgingPulse } from "./InvoiceAgingPulse.generated";
 import { InvoiceDetail } from "./InvoiceDetail.generated";
 
 interface GeneratedVisualsProps {
@@ -18,14 +19,17 @@ interface GeneratedVisualsProps {
 
 export function GeneratedVisuals({ filters, onFilterChange }: GeneratedVisualsProps) {
     return (
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
             <InvoiceKpis filters={filters} />
             <MonthlyInvoiceAmount filters={filters} onFilterChange={onFilterChange} />
             <TopCustomers filters={filters} onFilterChange={onFilterChange} />
             <InvoiceSourceBreakdown filters={filters} onFilterChange={onFilterChange} />
             <TransactionClassMix filters={filters} onFilterChange={onFilterChange} />
             <InvoiceExceptions filters={filters} />
-            <InvoiceAging filters={filters} />
+            <div className="grid grid-cols-1 gap-8 lg:col-span-2 lg:grid-cols-3">
+                <div className="lg:col-span-2"><InvoiceAging filters={filters} /></div>
+                <InvoiceAgingPulse filters={filters} />
+            </div>
             <div className="lg:col-span-2"><InvoiceDetail filters={filters} /></div>
         </div>
     );

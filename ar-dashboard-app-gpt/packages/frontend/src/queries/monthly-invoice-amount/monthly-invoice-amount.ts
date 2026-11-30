@@ -42,7 +42,7 @@ export const vegaLiteSpec: VisualizationSpec = {
       field: "invoiceMonth",
       type: "temporal",
       title: "Invoice month",
-      axis: { format: "%b %y", labelAngle: 0, tickCount: 6, grid: false, labelPadding: 10, titlePadding: 14 },
+      axis: { format: "%b %y", labelAngle: 0, tickCount: 5, labelOverlap: "parity", grid: false, labelPadding: 10, titlePadding: 14 },
     },
     y: {
       field: "invoiceAmount",

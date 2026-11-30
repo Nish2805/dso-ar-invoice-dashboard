@@ -64,32 +64,32 @@ export function InvoiceAging({ filters }: { filters?: DashboardFilters }) {
     const maximum = Math.max(1, ...buckets.map((row) => Math.abs(row.amount)));
 
     content = (
-      <div className="space-y-4">
-        <div className="relative overflow-hidden rounded-xl border border-teal-500/20 bg-gradient-to-br from-teal-500/10 via-teal-500/5 to-transparent p-4">
+      <div className="space-y-2">
+        <div className="relative overflow-hidden rounded-xl border border-teal-500/20 bg-gradient-to-br from-teal-500/10 via-teal-500/5 to-transparent p-3">
           <div className="flex items-start justify-between gap-3">
             <div>
               <p className="text-xs font-medium text-muted-foreground">Outstanding Amount</p>
-              <div className="mt-1 text-3xl font-bold tracking-tight tabular-nums">{fullAmount.format(outstanding)}</div>
+              <div className="mt-0.5 text-lg font-bold tracking-tight tabular-nums">{fullAmount.format(outstanding)}</div>
             </div>
-            <span className="rounded-lg bg-teal-500/15 p-2 text-teal-600"><Hourglass className="h-5 w-5" /></span>
+            <span className="rounded-lg bg-teal-500/15 p-1.5 text-teal-600"><Hourglass className="h-4 w-4" /></span>
           </div>
-          <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-teal-500/15 pt-2 text-xs text-muted-foreground">
+          <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-teal-500/15 pt-1.5 text-xs text-muted-foreground">
             <span>Current <strong className="font-medium text-foreground tabular-nums">{fullAmount.format(current)}</strong></span>
             <span>Overdue <strong className="font-medium text-foreground tabular-nums">{fullAmount.format(overdue)}</strong></span>
           </div>
         </div>
-        <div className="space-y-1">
+        <div className="space-y-0.5">
           {buckets.map((row) => {
             const width = Math.min(100, (Math.abs(row.amount) / maximum) * 100);
             return (
-              <div key={row.label} className="flex items-center gap-3 px-2 py-1.5">
-                <span className="w-16 shrink-0 text-xs font-medium text-muted-foreground">{row.label}</span>
+              <div key={row.label} className="flex items-center gap-2 px-2 py-1">
+                <span className="w-16 shrink-0 text-[11px] font-medium text-muted-foreground">{row.label}</span>
                 <div className="min-w-0 flex-1">
-                  <div className="h-1.5 overflow-hidden rounded-full bg-muted/70">
+                  <div className="h-1 overflow-hidden rounded-full bg-muted/70">
                     <div className="h-full rounded-full bg-gradient-to-r from-teal-600 to-cyan-400" style={{ width: `${width}%` }} />
                   </div>
                 </div>
-                <span className="w-24 shrink-0 text-right text-xs font-semibold tabular-nums">{amountFormatter.format(row.amount)}</span>
+                <span className="w-20 shrink-0 text-right text-xs font-semibold tabular-nums">{amountFormatter.format(row.amount)}</span>
               </div>
             );
           })}
@@ -99,14 +99,14 @@ export function InvoiceAging({ filters }: { filters?: DashboardFilters }) {
   }
 
   return (
-    <motion.section initial={{ opacity: 0, y: 5 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25 }} className="relative overflow-hidden rounded-2xl border border-blue-300/70 bg-gradient-to-br from-card to-blue-600/14 shadow-container-2">
+    <motion.section initial={{ opacity: 0, y: 5 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25 }} className="relative flex h-full flex-col overflow-hidden rounded-2xl border border-blue-300/70 bg-gradient-to-br from-card to-blue-600/14 shadow-container-2">
       <div className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-teal-600 via-cyan-400 to-transparent" />
-      <header className="flex items-start gap-3 border-b border-border/60 px-5 pb-4 pt-5">
+      <header className="flex items-start gap-3 border-b border-border/60 px-5 pb-3 pt-4">
         <span className="rounded-xl bg-teal-500/10 p-2 text-teal-600"><Hourglass className="h-5 w-5" /></span>
         <div><h2 className="text-visual-title font-visual-title font-bold">Invoice Aging</h2><p className="mt-1 text-xs text-muted-foreground">Outstanding balance by age · AED</p></div>
       </header>
-      <div className="px-3 py-3">{content}</div>
-      <footer className="border-t border-border/60 px-5 py-3 text-xs text-muted-foreground">Point-in-time snapshot · not affected by Year/Month filters</footer>
+      <div className="flex-1 px-3 py-2">{content}</div>
+      <footer className="border-t border-border/60 px-5 py-2 text-xs text-muted-foreground">Point-in-time snapshot · not affected by Year/Month filters</footer>
     </motion.section>
   );
 }
