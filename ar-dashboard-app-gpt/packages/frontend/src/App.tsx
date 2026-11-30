@@ -25,8 +25,8 @@ function App() {
     }, [isDownloading]);
 
     return (
-        <div ref={reportRef} className="relative min-h-full bg-gradient-to-br from-slate-950 via-[#0d1326] to-slate-900">
-            <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_85%_0%,rgba(56,189,248,0.1),transparent_50%)]" />
+        <div ref={reportRef} className="relative min-h-full bg-gradient-to-br from-slate-50 via-indigo-50/70 to-sky-100">
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_85%_0%,rgba(79,70,229,0.07),transparent_50%)]" />
             <header className="relative overflow-hidden bg-gradient-to-r from-slate-900 via-blue-950 to-blue-900">
                 <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_15%_20%,rgba(56,189,248,0.25),transparent_55%)]" />
                 <div className="relative mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-4 px-6 py-5">
@@ -43,7 +43,7 @@ function App() {
                         type="button"
                         onClick={handleDownloadPdf}
                         disabled={isDownloading}
-                        className="print-hide rounded-md bg-sky-400 px-2.5 py-1 text-xs font-semibold text-slate-950 shadow-md shadow-black/20 transition hover:bg-sky-300 disabled:opacity-60"
+                        className="print-hide rounded-md bg-white px-2.5 py-1 text-xs font-semibold text-blue-900 shadow-md shadow-black/10 transition hover:bg-blue-50 disabled:opacity-60"
                     >
                         {isDownloading ? "Preparing…" : "Download PDF Report"}
                     </button>

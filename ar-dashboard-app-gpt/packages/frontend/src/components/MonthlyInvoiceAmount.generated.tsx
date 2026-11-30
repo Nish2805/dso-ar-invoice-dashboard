@@ -42,14 +42,14 @@ export function MonthlyInvoiceAmount({ filters, onFilterChange }: {
     }} /></div>;
   }
 
-  return <motion.section initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25 }} className="relative min-w-0 overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-card to-indigo-500/10 shadow-xl shadow-black/40 transition-shadow duration-300 hover:shadow-2xl" aria-label="Monthly Invoice Amount">
+  return <motion.section initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25 }} className="relative min-w-0 overflow-hidden rounded-2xl border border-blue-200 bg-gradient-to-br from-card to-blue-600/18 shadow-xl shadow-blue-950/10 transition-shadow duration-300 hover:shadow-2xl" aria-label="Monthly Invoice Amount">
     <div className="absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-cyan-500 via-teal-400 to-transparent" />
     <header className="flex items-start justify-between gap-3 px-5 pt-5 pb-4">
       <div className="flex items-center gap-3">
-        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-cyan-500/15 text-cyan-400"><TrendingUp className="h-5 w-5" /></div>
+        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-cyan-500/15 text-cyan-600"><TrendingUp className="h-5 w-5" /></div>
         <div><h2 className="text-visual-title font-visual-title font-bold">Monthly Invoice Amount</h2><p className="mt-1 text-xs text-muted-foreground">12 months ending at the latest selected invoice</p></div>
       </div>
-      <span className="rounded-full border border-cyan-500/20 bg-cyan-500/5 px-2.5 py-1 text-[10px] font-semibold tracking-wider text-cyan-400">AED</span>
+      <span className="rounded-full border border-cyan-500/20 bg-cyan-500/5 px-2.5 py-1 text-[10px] font-semibold tracking-wider text-cyan-600">AED</span>
     </header>
     <div className="px-4 pb-3">{content}</div>
     <footer className="flex items-center gap-2 border-t border-border bg-muted/20 px-5 py-3 text-[11px] text-muted-foreground"><CalendarDays className="h-3.5 w-3.5" />Click a month to filter the dashboard</footer>
