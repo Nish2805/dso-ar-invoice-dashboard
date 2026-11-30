@@ -71,7 +71,7 @@ export function InvoiceDetail({ filters }: { filters?: DashboardFilters }) {
       initial={{ opacity: 0, y: 6 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.25 }}
-      className="relative min-w-0 overflow-hidden rounded-2xl border border-border bg-card shadow-xl shadow-slate-950/8 transition-shadow duration-300 hover:shadow-2xl"
+      className="relative min-w-0 overflow-hidden rounded-2xl border border-violet-200 bg-gradient-to-br from-card to-violet-500/16 shadow-xl shadow-violet-950/10 transition-shadow duration-300 hover:shadow-2xl"
       aria-label="Recent Invoice Line Details"
     >
       <div className="absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-violet-500 via-fuchsia-400 to-transparent" />
