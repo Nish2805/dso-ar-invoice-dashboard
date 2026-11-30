@@ -8,42 +8,42 @@
    `useCssTheme()` and project them into a JS theme object (Vega's SVG output
    cannot resolve `var()` references). */
 @theme static {
-  --color-brand: #0f6cbd; /* bar/area fills, button-like brand surfaces */
-  --color-brand-foreground: #0f6cbd; /* line/point marks, branded text & emphasis */
-  --color-hover: #f5f5f5; /* row/cell hover surface in DataGrid + visuals */
+  --color-brand: #38bdf8; /* bar/area fills, button-like brand surfaces */
+  --color-brand-foreground: #38bdf8; /* line/point marks, branded text & emphasis */
+  --color-hover: #1f2a3f; /* row/cell hover surface in DataGrid + visuals */
 }
 
 @theme {
-  /* Color tokens — light theme
+  /* Color tokens — dark theme (default)
      Usage: bg-*, text-*, border-* (e.g. bg-primary text-primary-foreground)
      Each token has a -foreground pair for text on that surface. */
-  --color-background: #ffffff; /* page background */
-  --color-foreground: #242424; /* default text */
+  --color-background: #0b1120; /* page background */
+  --color-foreground: #e5e9f0; /* default text */
 
-  --color-card: #ffffff; /* card surfaces */
-  --color-card-foreground: #242424;
+  --color-card: #141b2d; /* card surfaces */
+  --color-card-foreground: #e5e9f0;
 
-  --color-popover: #ffffff; /* popover/dropdown surfaces */
-  --color-popover-foreground: #242424;
+  --color-popover: #141b2d; /* popover/dropdown surfaces */
+  --color-popover-foreground: #e5e9f0;
 
-  --color-primary: #0f6cbd; /* primary actions & buttons */
-  --color-primary-foreground: #ffffff;
+  --color-primary: #38bdf8; /* primary actions & buttons */
+  --color-primary-foreground: #0b1120;
 
-  --color-secondary: #fafafa; /* secondary actions */
-  --color-secondary-foreground: #242424;
+  --color-secondary: #1b2436; /* secondary actions */
+  --color-secondary-foreground: #e5e9f0;
 
-  --color-muted: #f0f0f0; /* subtle backgrounds */
-  --color-muted-foreground: #616161; /* subdued text */
+  --color-muted: #1a2234; /* subtle backgrounds */
+  --color-muted-foreground: #94a3b8; /* subdued text */
 
-  --color-accent: #f5f5f5; /* accent highlights */
-  --color-accent-foreground: #242424;
+  --color-accent: #1b2436; /* accent highlights */
+  --color-accent-foreground: #e5e9f0;
 
-  --color-destructive: #c50f1f; /* errors & destructive actions */
-  --color-destructive-foreground: #ffffff;
+  --color-destructive: #f87171; /* errors & destructive actions */
+  --color-destructive-foreground: #1a0b0b;
 
-  --color-border: #e0e0e0; /* default border */
-  --color-input: #e0e0e0; /* input field borders */
-  --color-ring: #0f6cbd; /* focus rings */
+  --color-border: #27314a; /* default border */
+  --color-input: #27314a; /* input field borders */
+  --color-ring: #38bdf8; /* focus rings */
 
   --radius-none: 0;
   --radius-sm: 2px;
@@ -141,38 +141,39 @@
 
 @layer base {
   .dark {
-    /* Color tokens — dark theme */
-    --color-background: #292929;
-    --color-foreground: #ffffff;
+    /* Color tokens — dark theme (kept identical to the default theme above,
+       since this app has no light/dark toggle and ships dark-only). */
+    --color-background: #0b1120;
+    --color-foreground: #e5e9f0;
 
-    --color-card: #292929;
-    --color-card-foreground: #ffffff;
+    --color-card: #141b2d;
+    --color-card-foreground: #e5e9f0;
 
-    --color-popover: #292929;
-    --color-popover-foreground: #ffffff;
+    --color-popover: #141b2d;
+    --color-popover-foreground: #e5e9f0;
 
-    --color-primary: #115ea3;
-    --color-primary-foreground: #ffffff;
+    --color-primary: #38bdf8;
+    --color-primary-foreground: #0b1120;
 
-    --color-secondary: #1f1f1f;
-    --color-secondary-foreground: #ffffff;
+    --color-secondary: #1b2436;
+    --color-secondary-foreground: #e5e9f0;
 
-    --color-muted: #141414;
-    --color-muted-foreground: #adadad;
+    --color-muted: #1a2234;
+    --color-muted-foreground: #94a3b8;
 
-    --color-accent: #3d3d3d;
-    --color-accent-foreground: #ffffff;
+    --color-accent: #1b2436;
+    --color-accent-foreground: #e5e9f0;
 
-    --color-destructive: #c50f1f;
-    --color-destructive-foreground: #ffffff;
+    --color-destructive: #f87171;
+    --color-destructive-foreground: #1a0b0b;
 
-    --color-border: #525252;
-    --color-input: #525252;
-    --color-ring: #479ef5;
+    --color-border: #27314a;
+    --color-input: #27314a;
+    --color-ring: #38bdf8;
 
-    --color-brand: #115ea3;
-    --color-brand-foreground: #479ef5;
-    --color-hover: #3d3d3d;
+    --color-brand: #38bdf8;
+    --color-brand-foreground: #38bdf8;
+    --color-hover: #1f2a3f;
   }
 }
 

@@ -7,10 +7,10 @@ import { useSemanticModelQuery } from "@/hooks/use-semantic-model-query";
 import { invoiceKpis } from "@/queries/invoice-kpis/invoice-kpis";
 
 const metrics = [
-  { label: "AR Invoice Amount", caption: "Total invoiced · AED", icon: Banknote, color: "text-indigo-600 bg-indigo-500/15", accent: "from-indigo-500/10", monetary: true },
-  { label: "AR Invoices", caption: "Distinct transaction numbers", icon: Files, color: "text-sky-600 bg-sky-500/15", accent: "from-sky-500/10", monetary: false },
-  { label: "Average Invoice Value", caption: "Invoice amount ÷ invoice count", icon: Calculator, color: "text-teal-600 bg-teal-500/15", accent: "from-teal-500/10", monetary: true },
-  { label: "Line Revenue", caption: "Summed line revenue · AED", icon: TrendingUp, color: "text-violet-600 bg-violet-500/10", accent: "from-violet-500/10", monetary: true }
+  { label: "AR Invoice Amount", caption: "Total invoiced · AED", icon: Banknote, color: "text-indigo-400 bg-indigo-500/15", accent: "from-indigo-500/10", monetary: true },
+  { label: "AR Invoices", caption: "Distinct transaction numbers", icon: Files, color: "text-sky-400 bg-sky-500/15", accent: "from-sky-500/10", monetary: false },
+  { label: "Average Invoice Value", caption: "Invoice amount ÷ invoice count", icon: Calculator, color: "text-teal-400 bg-teal-500/15", accent: "from-teal-500/10", monetary: true },
+  { label: "Line Revenue", caption: "Summed line revenue · AED", icon: TrendingUp, color: "text-violet-400 bg-violet-500/10", accent: "from-violet-500/10", monetary: true }
 ];
 const money = new Intl.NumberFormat("en-AE", { notation: "compact", maximumFractionDigits: 2 });
 const count = new Intl.NumberFormat("en-AE", { maximumFractionDigits: 0 });
@@ -71,7 +71,7 @@ export function InvoiceKpis({ filters }: { filters?: DashboardFilters }) {
   }
 
   return (
-    <section className="rounded-2xl border border-blue-200 bg-gradient-to-br from-white to-blue-50 p-4 shadow-xl shadow-blue-950/10" aria-label="AR Invoice Overview">
+    <section className="rounded-2xl border border-white/10 bg-gradient-to-br from-card to-indigo-500/10 p-4 shadow-xl shadow-black/40" aria-label="AR Invoice Overview">
       <header className="mb-3 flex items-center gap-2.5">
         <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand/10"><ReceiptText className="h-4 w-4 text-muted-foreground" aria-hidden="true" /></span>
         <div><h2 className="text-visual-title font-visual-title font-bold">AR Invoice Overview</h2><p className="text-xs text-muted-foreground">Invoice volume and value · current selection</p></div>

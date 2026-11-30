@@ -42,7 +42,7 @@ export function InvoiceSourceBreakdown({ filters, onFilterChange }: {
       transition={{ duration: 0.2, delay: index * 0.025 }}
       className="group flex w-full items-center gap-2 rounded-xl px-2 py-1 text-left transition-colors hover:bg-muted/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 disabled:cursor-default"
     >
-      <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-lg bg-indigo-500/15 text-[10px] font-semibold tabular-nums text-indigo-500">{String(index + 1).padStart(2, "0")}</span>
+      <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-lg bg-indigo-500/15 text-[10px] font-semibold tabular-nums text-indigo-400">{String(index + 1).padStart(2, "0")}</span>
       <span className="min-w-0 flex-1">
         <span className="mb-0.5 flex items-baseline justify-between gap-3"><span className="truncate text-xs font-medium">{row.name}</span><span className="shrink-0 text-xs font-semibold tabular-nums">{compactAmount.format(row.amount)} <span className="text-[10px] font-normal text-muted-foreground">AED</span></span></span>
         <span className="block h-1 overflow-hidden rounded-full bg-muted"><span className="block h-full rounded-full bg-gradient-to-r from-indigo-500 to-cyan-400" style={{ width: `${Math.abs(row.amount) / maximum * 100}%` }} /></span>
@@ -50,10 +50,10 @@ export function InvoiceSourceBreakdown({ filters, onFilterChange }: {
     </motion.button>)}</div>;
   }
 
-  return <motion.section initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25 }} className="relative flex h-full flex-col overflow-hidden rounded-2xl border border-blue-200 bg-gradient-to-br from-card to-blue-600/18 shadow-xl shadow-blue-950/10 transition-shadow duration-300 hover:shadow-2xl">
+  return <motion.section initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25 }} className="relative flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-card to-indigo-500/10 shadow-xl shadow-black/40 transition-shadow duration-300 hover:shadow-2xl">
     <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-indigo-500 via-cyan-400 to-transparent" />
     <header className="flex items-start justify-between gap-3 border-b border-border/60 px-5 pb-4 pt-5">
-      <div className="flex items-center gap-3"><span className="rounded-xl bg-indigo-500/15 p-2 text-indigo-500"><Layers3 className="h-5 w-5" /></span><div><h2 className="text-visual-title font-visual-title font-bold">Invoice Amount by Source</h2><p className="mt-1 text-xs text-muted-foreground">Top 10 sources · Ranked by invoice amount</p></div></div>
+      <div className="flex items-center gap-3"><span className="rounded-xl bg-indigo-500/15 p-2 text-indigo-400"><Layers3 className="h-5 w-5" /></span><div><h2 className="text-visual-title font-visual-title font-bold">Invoice Amount by Source</h2><p className="mt-1 text-xs text-muted-foreground">Top 10 sources · Ranked by invoice amount</p></div></div>
       <ArrowUpRight className="mt-1 h-4 w-4 shrink-0 text-muted-foreground" />
     </header>
     <div className="flex-1 px-3 py-3">{content}</div>

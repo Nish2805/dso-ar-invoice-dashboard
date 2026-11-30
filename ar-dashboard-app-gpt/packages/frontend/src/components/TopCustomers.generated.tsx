@@ -47,7 +47,7 @@ export function TopCustomers({ filters, onFilterChange }: {
         className="group flex w-full items-center gap-2 rounded-xl px-2 py-1 text-left transition-colors hover:bg-muted/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 disabled:cursor-default"
         aria-label={`${row.name}, ${hasAmount ? `${exactFormatter.format(row.amount!)} AED` : "no data"}. Filter by customer.`}
       >
-        <span className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-lg text-[10px] font-semibold tabular-nums ${index === 0 ? "bg-sky-500/15 text-sky-600" : "bg-muted text-muted-foreground"}`}>{String(index + 1).padStart(2, "0")}</span>
+        <span className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-lg text-[10px] font-semibold tabular-nums ${index === 0 ? "bg-sky-500/15 text-sky-400" : "bg-muted text-muted-foreground"}`}>{String(index + 1).padStart(2, "0")}</span>
         <div className="min-w-0 flex-1">
           <div className="mb-0.5 flex items-baseline justify-between gap-3">
             <span className="truncate text-xs font-medium" title={row.name}>{row.name}</span>
@@ -59,10 +59,10 @@ export function TopCustomers({ filters, onFilterChange }: {
     })}</div>;
   }
 
-  return <motion.section initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.25 }} className="relative flex h-full flex-col overflow-hidden rounded-2xl border border-blue-200 bg-gradient-to-br from-card to-blue-600/18 shadow-xl shadow-blue-950/10 transition-shadow duration-300 hover:shadow-2xl">
+  return <motion.section initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.25 }} className="relative flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-card to-indigo-500/10 shadow-xl shadow-black/40 transition-shadow duration-300 hover:shadow-2xl">
     <div className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-sky-600 via-cyan-400 to-transparent" />
     <header className="flex items-start justify-between gap-3 border-b border-border/60 px-5 pb-4 pt-5">
-      <div className="flex items-start gap-3"><span className="rounded-xl bg-sky-500/15 p-2 text-sky-600"><Users className="h-5 w-5" /></span><div><h2 className="text-visual-title font-visual-title font-bold">Top 10 Customers by Invoice Amount</h2><p className="mt-1 flex items-center gap-1.5 text-xs text-muted-foreground"><ArrowDownWideNarrow className="h-3 w-3" />Highest invoice value · AED</p></div></div>
+      <div className="flex items-start gap-3"><span className="rounded-xl bg-sky-500/15 p-2 text-sky-400"><Users className="h-5 w-5" /></span><div><h2 className="text-visual-title font-visual-title font-bold">Top 10 Customers by Invoice Amount</h2><p className="mt-1 flex items-center gap-1.5 text-xs text-muted-foreground"><ArrowDownWideNarrow className="h-3 w-3" />Highest invoice value · AED</p></div></div>
       {onFilterChange && <button type="button" onClick={() => onFilterChange("customer-click", undefined)} className="shrink-0 rounded-lg p-2 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500" title="Clear customer selection" aria-label="Clear customer selection"><RotateCcw className="h-4 w-4" /></button>}
     </header>
     <div className="flex-1 px-3 py-3">{content}</div>

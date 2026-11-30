@@ -26,14 +26,14 @@ export function monthlyInvoiceAmount(filters: DashboardFilters | undefined, filt
 export const vegaLiteSpec: VisualizationSpec = {
   mark: {
     type: "area",
-    line: { color: "#0891b2", strokeWidth: 2.5 },
-    point: { filled: true, fill: "#0891b2", size: 48, stroke: "#ffffff", strokeWidth: 1.5 },
+    line: { color: "#22d3ee", strokeWidth: 2.5 },
+    point: { filled: true, fill: "#22d3ee", size: 48, stroke: "#0b1120", strokeWidth: 1.5 },
     color: {
       gradient: "linear",
       x1: 0, y1: 0, x2: 0, y2: 1,
       stops: [
-        { offset: 0, color: "#0891b255" },
-        { offset: 1, color: "#0891b204" },
+        { offset: 0, color: "#22d3ee4d" },
+        { offset: 1, color: "#22d3ee04" },
       ],
     },
   },
