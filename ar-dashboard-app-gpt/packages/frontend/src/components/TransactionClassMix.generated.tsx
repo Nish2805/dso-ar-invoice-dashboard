@@ -71,7 +71,7 @@ export function TransactionClassMix({ filters, onFilterChange }: {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.25 }}
       aria-label="Transaction Mix: Invoices, Credit Memos and On-Account"
-      className="relative min-w-0 overflow-hidden rounded-2xl border border-blue-200 bg-gradient-to-br from-card to-blue-600/18 shadow-xl shadow-blue-950/10 transition-shadow duration-300 hover:shadow-2xl"
+      className="relative min-w-0 overflow-hidden rounded-2xl border border-fuchsia-200 bg-gradient-to-br from-card to-fuchsia-500/16 shadow-xl shadow-fuchsia-950/10 transition-shadow duration-300 hover:shadow-2xl"
     >
       <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-indigo-500 via-teal-400 to-amber-400" />
       <header className="flex items-start gap-3 px-5 pb-2 pt-5">

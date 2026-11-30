@@ -32,7 +32,7 @@ export function InvoiceDetail({ filters }: { filters?: DashboardFilters }) {
   if (isLoading) {
     content = (
       <div className="flex h-80 flex-col items-center justify-center gap-3 text-muted-foreground" role="status">
-        <Loader2 className="h-6 w-6 animate-spin text-indigo-500" />
+        <Loader2 className="h-6 w-6 animate-spin text-violet-500" />
         <span className="text-sm">Loading recent invoice lines…</span>
       </div>
     );
@@ -71,13 +71,13 @@ export function InvoiceDetail({ filters }: { filters?: DashboardFilters }) {
       initial={{ opacity: 0, y: 6 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.25 }}
-      className="relative min-w-0 overflow-hidden rounded-2xl border border-blue-200 bg-gradient-to-br from-card to-blue-600/18 shadow-xl shadow-blue-950/10 transition-shadow duration-300 hover:shadow-2xl"
+      className="relative min-w-0 overflow-hidden rounded-2xl border border-violet-200 bg-gradient-to-br from-card to-violet-500/16 shadow-xl shadow-violet-950/10 transition-shadow duration-300 hover:shadow-2xl"
       aria-label="Recent Invoice Line Details"
     >
-      <div className="absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-indigo-500 via-sky-400 to-transparent" />
+      <div className="absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-violet-500 via-fuchsia-400 to-transparent" />
       <header className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-5 py-4">
         <div className="flex items-center gap-3">
-          <div className="rounded-xl bg-indigo-500/15 p-2.5 text-indigo-500"><FileSpreadsheet className="h-5 w-5" /></div>
+          <div className="rounded-xl bg-violet-500/15 p-2.5 text-violet-500"><FileSpreadsheet className="h-5 w-5" /></div>
           <div>
             <h2 className="text-visual-title font-visual-title font-bold">Recent Invoice Line Details</h2>
             <p className="mt-1 text-xs text-muted-foreground">Latest 100 lines · newest invoice dates first</p>

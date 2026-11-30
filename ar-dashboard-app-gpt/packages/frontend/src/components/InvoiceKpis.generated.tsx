@@ -71,7 +71,7 @@ export function InvoiceKpis({ filters }: { filters?: DashboardFilters }) {
   }
 
   return (
-    <section className="rounded-2xl border border-blue-200 bg-gradient-to-br from-white to-blue-50 p-4 shadow-xl shadow-blue-950/10" aria-label="AR Invoice Overview">
+    <section className="rounded-2xl border border-slate-200 bg-gradient-to-br from-white to-slate-50 p-4 shadow-xl shadow-slate-950/8" aria-label="AR Invoice Overview">
       <header className="mb-3 flex items-center gap-2.5">
         <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand/10"><ReceiptText className="h-4 w-4 text-muted-foreground" aria-hidden="true" /></span>
         <div><h2 className="text-visual-title font-visual-title font-bold">AR Invoice Overview</h2><p className="text-xs text-muted-foreground">Invoice volume and value · current selection</p></div>

@@ -99,7 +99,7 @@ export function InvoiceAging({ filters }: { filters?: DashboardFilters }) {
   }
 
   return (
-    <motion.section initial={{ opacity: 0, y: 5 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25 }} className="relative flex h-full flex-col overflow-hidden rounded-2xl border border-blue-200 bg-gradient-to-br from-card to-blue-600/18 shadow-xl shadow-blue-950/10 transition-shadow duration-300 hover:shadow-2xl">
+    <motion.section initial={{ opacity: 0, y: 5 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25 }} className="relative flex h-full flex-col overflow-hidden rounded-2xl border border-teal-200 bg-gradient-to-br from-card to-teal-500/16 shadow-xl shadow-teal-950/10 transition-shadow duration-300 hover:shadow-2xl">
       <div className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-teal-600 via-cyan-400 to-transparent" />
       <header className="flex items-start gap-3 border-b border-border/60 px-5 pb-3 pt-4">
         <span className="rounded-xl bg-teal-500/15 p-2 text-teal-600"><Hourglass className="h-5 w-5" /></span>
