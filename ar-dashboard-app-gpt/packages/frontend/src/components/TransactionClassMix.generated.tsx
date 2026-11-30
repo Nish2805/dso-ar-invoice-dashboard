@@ -43,7 +43,7 @@ export function TransactionClassMix({ filters, onFilterChange }: {
     );
   } else {
     content = (
-      <div className="h-56 w-full min-w-0 overflow-hidden rounded-xl bg-white/70 ring-1 ring-fuchsia-500/15">
+      <div className="h-56 w-full min-w-0 overflow-hidden rounded-xl bg-white/70 ring-1 ring-slate-950/5">
         <VegaVisual
           data={toDataTable(data.table, config.columnMetadata)}
           spec={vegaLiteSpec}
@@ -71,7 +71,7 @@ export function TransactionClassMix({ filters, onFilterChange }: {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.25 }}
       aria-label="Transaction Mix: Invoices, Credit Memos and On-Account"
-      className="relative min-w-0 overflow-hidden rounded-2xl border border-fuchsia-200 bg-gradient-to-br from-card to-fuchsia-500/16 shadow-xl shadow-fuchsia-950/10 transition-shadow duration-300 hover:shadow-2xl"
+      className="relative min-w-0 overflow-hidden rounded-2xl border border-border bg-card shadow-xl shadow-slate-950/8 transition-shadow duration-300 hover:shadow-2xl"
     >
       <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-indigo-500 via-teal-400 to-amber-400" />
       <header className="flex items-start gap-3 px-5 pb-2 pt-5">

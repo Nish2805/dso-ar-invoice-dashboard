@@ -25,7 +25,7 @@ export function MonthlyInvoiceAmount({ filters, onFilterChange }: {
   } else if (!data || data.status !== "success" || data.table.rows.length === 0) {
     content = <div className="flex h-56 flex-col items-center justify-center gap-3 text-center"><CalendarDays className="h-8 w-8 text-muted-foreground" /><p className="text-sm font-medium">No invoices in this selection</p><p className="max-w-xs text-xs text-muted-foreground">Try another month, year, or customer to view invoice activity.</p></div>;
   } else {
-    content = <div className="h-56 w-full min-w-0 overflow-hidden rounded-xl bg-white/70 ring-1 ring-cyan-500/15"><VegaVisual data={toDataTable(data.table, config.columnMetadata)} spec={vegaLiteSpec} theme={theme} onInteraction={(events) => {
+    content = <div className="h-56 w-full min-w-0 overflow-hidden rounded-xl bg-white/70 ring-1 ring-slate-950/5"><VegaVisual data={toDataTable(data.table, config.columnMetadata)} spec={vegaLiteSpec} theme={theme} onInteraction={(events) => {
       for (const event of events) {
         if (event.action === "select") {
           const predicate = event.selections[0]?.predicates[0];
@@ -42,7 +42,7 @@ export function MonthlyInvoiceAmount({ filters, onFilterChange }: {
     }} /></div>;
   }
 
-  return <motion.section initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25 }} className="relative min-w-0 overflow-hidden rounded-2xl border border-cyan-200 bg-gradient-to-br from-card to-cyan-500/16 shadow-xl shadow-cyan-950/10 transition-shadow duration-300 hover:shadow-2xl" aria-label="Monthly Invoice Amount">
+  return <motion.section initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25 }} className="relative min-w-0 overflow-hidden rounded-2xl border border-border bg-card shadow-xl shadow-slate-950/8 transition-shadow duration-300 hover:shadow-2xl" aria-label="Monthly Invoice Amount">
     <div className="absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-cyan-500 via-teal-400 to-transparent" />
     <header className="flex items-start justify-between gap-3 px-5 pt-5 pb-4">
       <div className="flex items-center gap-3">
