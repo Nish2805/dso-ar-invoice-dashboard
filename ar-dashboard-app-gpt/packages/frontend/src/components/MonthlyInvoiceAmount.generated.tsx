@@ -25,7 +25,7 @@ export function MonthlyInvoiceAmount({ filters, onFilterChange }: {
   } else if (!data || data.status !== "success" || data.table.rows.length === 0) {
     content = <div className="flex h-56 flex-col items-center justify-center gap-3 text-center"><CalendarDays className="h-8 w-8 text-muted-foreground" /><p className="text-sm font-medium">No invoices in this selection</p><p className="max-w-xs text-xs text-muted-foreground">Try another month, year, or customer to view invoice activity.</p></div>;
   } else {
-    content = <div className="h-56 w-full min-w-0 overflow-hidden rounded-xl bg-white/70 ring-1 ring-cyan-500/15"><VegaVisual data={toDataTable(data.table, config.columnMetadata)} spec={vegaLiteSpec} theme={theme} onInteraction={(events) => {
+    content = <div className="h-56 w-full min-w-0"><VegaVisual data={toDataTable(data.table, config.columnMetadata)} spec={vegaLiteSpec} theme={theme} onInteraction={(events) => {
       for (const event of events) {
         if (event.action === "select") {
           const predicate = event.selections[0]?.predicates[0];

@@ -24,6 +24,7 @@ export function monthlyInvoiceAmount(filters: DashboardFilters | undefined, filt
 }
 
 export const vegaLiteSpec: VisualizationSpec = {
+  background: "transparent",
   transform: [{ joinaggregate: [{ op: "max", field: "invoiceAmount", as: "peakAmount" }] }],
   encoding: {
     x: {

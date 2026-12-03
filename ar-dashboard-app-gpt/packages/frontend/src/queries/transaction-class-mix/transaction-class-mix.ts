@@ -18,6 +18,7 @@ export function transactionClassMix(filters: DashboardFilters | undefined, filte
 }
 
 export const vegaLiteSpec: VisualizationSpec = {
+  background: "transparent",
   mark: {
     type: "arc",
     innerRadius: 58,

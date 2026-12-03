@@ -7,10 +7,10 @@ import { useSemanticModelQuery } from "@/hooks/use-semantic-model-query";
 import { invoiceKpis } from "@/queries/invoice-kpis/invoice-kpis";
 
 const metrics = [
-  { label: "AR Invoice Amount", caption: "Total invoiced · AED", icon: Banknote, color: "text-indigo-600 bg-indigo-500/15", accent: "from-indigo-500/10", monetary: true },
-  { label: "AR Invoices", caption: "Distinct transaction numbers", icon: Files, color: "text-sky-600 bg-sky-500/15", accent: "from-sky-500/10", monetary: false },
-  { label: "Average Invoice Value", caption: "Invoice amount ÷ invoice count", icon: Calculator, color: "text-teal-600 bg-teal-500/15", accent: "from-teal-500/10", monetary: true },
-  { label: "Line Revenue", caption: "Summed line revenue · AED", icon: TrendingUp, color: "text-violet-600 bg-violet-500/10", accent: "from-violet-500/10", monetary: true }
+  { label: "AR Invoice Amount", caption: "Total invoiced · AED", icon: Banknote, color: "text-indigo-600 bg-indigo-500/15", accent: "from-indigo-500/14", bar: "bg-indigo-500", monetary: true },
+  { label: "AR Invoices", caption: "Distinct transaction numbers", icon: Files, color: "text-sky-600 bg-sky-500/15", accent: "from-sky-500/14", bar: "bg-sky-500", monetary: false },
+  { label: "Average Invoice Value", caption: "Invoice amount ÷ invoice count", icon: Calculator, color: "text-teal-600 bg-teal-500/15", accent: "from-teal-500/14", bar: "bg-teal-500", monetary: true },
+  { label: "Line Revenue", caption: "Summed line revenue · AED", icon: TrendingUp, color: "text-amber-600 bg-amber-500/15", accent: "from-amber-500/14", bar: "bg-amber-500", monetary: true }
 ];
 const money = new Intl.NumberFormat("en-AE", { notation: "compact", maximumFractionDigits: 2 });
 const count = new Intl.NumberFormat("en-AE", { maximumFractionDigits: 0 });
@@ -54,6 +54,7 @@ export function InvoiceKpis({ filters }: { filters?: DashboardFilters }) {
           const Icon = metric.icon;
           return (
             <motion.div key={metric.label} initial={{ opacity: 0, y: 5 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.22, delay: index * 0.04 }} className={`relative overflow-hidden rounded-xl border border-border bg-gradient-to-br ${metric.accent} to-transparent p-4 shadow-sm`}>
+              <span className={`absolute inset-x-0 top-0 h-0.5 ${metric.bar}`} />
               <div className="flex items-center gap-2.5">
                 <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${metric.color}`}><Icon className="h-4 w-4" aria-hidden="true" /></span>
                 <h3 className="text-xs font-medium text-muted-foreground">{metric.label}</h3>
